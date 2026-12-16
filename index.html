@@ -5,27 +5,256 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hasan Basri Kılıç | Şiir, Yazı ve Fotoğraf</title>
   <style>
-    body { font-family: Georgia, serif; background-color: #faf8f5; color: #2c2c2c; max-width: 720px; margin: 50px auto; padding: 0 20px; line-height: 1.8; }
-    header { border-bottom: 1px solid #ddd; padding-bottom: 20px; margin-bottom: 40px; text-align: center; }
-    h1 { margin: 0; font-size: 2rem; color: #1a1a1a; }
-    p.subtitle { color: #666; font-style: italic; margin-top: 5px; }
-    article { margin-bottom: 40px; padding-bottom: 20px; border-bottom: 1px dashed #e0dcd5; }
-    footer { text-align: center; font-size: 0.9rem; color: #777; margin-top: 60px; }
+    :root {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --text: #2b2927;
+      --muted: #6e6a64;
+      --accent: #8c4a27;
+      --border: #e6e0d6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      line-height: 1.85;
+    }
+    header {
+      background-color: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 20px 25px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.3rem;
+      letter-spacing: 0.5px;
+      color: #1c1a18;
+    }
+    header p.subtitle {
+      color: var(--muted);
+      font-style: italic;
+      margin: 8px 0 22px;
+      font-size: 1.05rem;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.98rem;
+      padding: 4px 10px;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+    nav a:hover {
+      background-color: var(--bg);
+      color: var(--accent);
+    }
+    main {
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    section {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 35px;
+      margin-bottom: 35px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    }
+    section h2 {
+      margin-top: 0;
+      font-size: 1.5rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 22px;
+    }
+    .bio-text p {
+      text-indent: 1.5em;
+      margin-bottom: 16px;
+      font-size: 1.04rem;
+    }
+    .signature {
+      text-align: right;
+      font-style: italic;
+      margin-top: 25px;
+      font-weight: bold;
+      color: #1c1a18;
+    }
+    .poem-box {
+      white-space: pre-line;
+      font-style: italic;
+      padding-left: 15px;
+      border-left: 3px solid var(--accent);
+      color: #3a3734;
+    }
+    .like-bar {
+      margin-top: 25px;
+      padding-top: 15px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .like-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 7px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      transition: 0.2s;
+    }
+    .like-btn:hover, .like-btn.liked {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: #fdf6f2;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+    .photo-placeholder {
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      padding: 35px 15px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    form input, form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      background: var(--bg);
+    }
+    form button {
+      background-color: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    .social-links a {
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      background: var(--card);
+    }
+    footer {
+      text-align: center;
+      padding: 30px 20px 50px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      section { padding: 22px; }
+      header h1 { font-size: 1.8rem; }
+    }
   </style>
 </head>
 <body>
+
   <header>
     <h1>Hasan Basri Kılıç</h1>
-    <p class="subtitle">Şiirler, Denemeler ve Kadrajımdan Kareler</p>
+    <p class="subtitle">Şiirler, Yazılar ve Kadrajımdan Kareler</p>
+    <nav>
+      <a href="#hakkimda">Hakkımda</a>
+      <a href="#siirler">Şiirlerim</a>
+      <a href="#yazilar">Yazılarım</a>
+      <a href="#fotograflar">Fotoğraflar</a>
+      <a href="#iletisim">Soru & Yorum</a>
+    </nav>
   </header>
 
-  <article>
-    <h2>Hoş Geldiniz</h2>
-    <p>Burası kelimelerin ve anların buluştuğu kişisel sayfam. Çok yakında şiirlerim, yazılarım ve fotoğraflarımla burada olacağım.</p>
-  </article>
+  <main>
+    <section id="hakkimda">
+      <h2>Biraz Benden...</h2>
+      <div class="bio-text">
+        <p>74 yılının çiçekli böcekli bahar ayında, Mayıs’ın orta yerinde, aynı zamanda nenem olan ebem Asiye’nin şaplağıyla kendi isteğim dışında merhaba dedim dünyaya... :)</p>
+        <p>Çocukluğum, betondan uzak kimi zaman ahırdaki süt deposu KARAKIZ’la kimi zaman ikiz köpeklerimiz Türkeş ve Evren’le oynayarak geçti. Sizlerin yıllar sonra Canan Karatay’dan dinlediğiniz doğal beslenmeye ben, elimde sobada pişen sıcak ekmeğe Karakız’ın sütünden sapsarı yağ üreten nenemin emeğini sürerek 5 yaşında başladım.</p>
+        <p>Temel Dedemden Asiye Nenemden başlayıp kardeşlerime dek toplamda 10-15 kişilik bir ev ortamında hiç yalnızlık çekmeden geçirdim günlerimi; zaten o yıllarda henüz depresyon icat edilmemiş, trip TDK’ya girmemişti.</p>
+        <p>Bunca güzel ayrıntının yanında, erken büyümemize sebep tuhaf ve baskı dolu günlere de şahitlik yaptım. Her gece bir köy evinin etrafını saran jandarmalar, Tolstoy kim diye soran geri zekâlı bir karakol komutanı, fındık bahçemize gömdüğümüz binlerce kitap dolu teneke kutu ve 9 günlük işkence zulmünden dönüşünde tanıyamadığım bir baba gerçeği...! Yani bu ülkede faşizm hiç sönmeyen bir ateş gibi, sırası gelen illa tadıyor ucundan, tıpkı benim çocukluğumdaki gibi.</p>
+        <p>Amcamın çeke çeke uzattığı kulağımın acısını dindirmek için 6 yaşında gazete köşesi okuyacak kıvama gelmiştim. O zamandan kalma okumak, yazmak, karalamak aşkım. Anladım ki birilerine anlatamayacak buhranlarınız, aşklarınız, sevdalarınız, tutkularınız varsa bunu bertaraf etmenin tek yolu yazmak; kelimelere hapsedip, gün yüzü görmeyen yatak altı defterlere tıkmak gerek...</p>
+        <p>Herkesin dilinde pelesenk olmuş bir laf vardır ya “eskiden çok güzeldi her şey” diye başlayan; işte ben o “eski”nin içinden gelenlerdenim. Dedemin radyosunda konuşan herifi bulmak için o mıknatıslı kısmı darmadağın edişimden tutun da lamba ışığında fındık seçmeye, soba başında uyumaya, tarlaya koşan öküze acımaktan, elleriyle çay toplayan büyüklerime, sepetle ineğine yaprak taşıyan nenemden, çay bahçesinin başında aniden beliren ayı yavrusuna, amcamın oltasında çırpınan kırmızı benekli alabalıktan, çay alım yerinde her akşam kan ter top oynayıp gece karanlığında korkarak eve dönüşüme, Hopa’da limana yanaşan her gemiyi babamın sanmamdan, amcamın Kıbrıs’tan getirdiği pilli arabama, nenemin kendir tohumu urganından salıncak kurmaktan, köye dikilen ilk elektrik direklerine şahitlik etmeye kadar o “eski”nin ta kendisiyim.</p>
+        <p>Gerisi bildiğiniz gibi okul, okul, okul ve sınavlar ve ver elini gurbetin şafağı; bir tarafta Ahmet Kaya, bir tarafta yeni yetme Kazım Koyuncu ve arada bir aşkımıza maya çalan İbrahim Tatlıses’in “Sarhoş”u... Ve hızla çöken bir sistemi, dize düşen bir devleti ve onun bitmez tükenmez rantını kovalayan siyasileri gözlemlemek...</p>
+        <p>Şimdilik bu kadarını bilin ki; hiçbir anımda pişmanlık yok, zira çok güzel insanlarla kesişti yollarım. Artvin Borçka Çaylı köyünden bugüne Sapanca’ya dek…</p>
+        <div class="signature">Sevgilerimle...<br>Hasan Basri KILIÇ</div>
+      </div>
+      <div class="like-bar">
+        <button class="like-btn" onclick="toggleLike(this)">♥ Yazıyı Beğen (<span class="count">1</span>)</button>
+        <span style="font-size: 0.85rem; color: var(--muted);">Artvin Borçka — Sapanca</span>
+      </div>
+    </section>
 
-  <footer>
-    <p>© 2026 Hasan Basri Kılıç • hasanbasrikilic.net</p>
-  </footer>
-</body>
-</html>
+    <section id="siirler">
+      <h2>Şiirlerim</h2>
+      <article>
+        <h3>İlk Şiir Başlığı (Yakında)</h3>
+        <div class="poem-box">Yatak altı defterlerinden gün yüzüne çıkacak
+İlk dizeler çok yakında burada yerini alacak...</div>
+        <div class="like-bar">
+          <button class="like-btn" onclick="toggleLike(this)">♥ Şiiri Beğen (<span class="count">1</span>)</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="yazilar">
+      <h2>Denemeler & Yazılar</h2>
+      <p style="color: var(--muted);">Yeni denemeler, anılar ve hayata dair notlar eklendikçe burada listelenecek.</p>
+    </section>
+
+    <section id="fotograflar">
+      <h2>Kadrajımdan Kareler</h2>
+      <div class="gallery-grid">
+        <div class="photo-placeholder">Fotoğraf 1<br><small>(Yakında eklenecek)</small></div>
+        <div class="photo-placeholder">Fotoğraf 2<br><small>(Yakında eklenecek)</small></div>
+        <div class="photo-placeholder">Fotoğraf 3<br><small>(Yakında eklenecek)</small></div>
+      </div>
+    </section>
+
+    <section id="iletisim">
+      <h2>Bana Yazın / Soru Sorun</h2>
+      <p style="font-size: 0.95rem; color: var(--muted); margin-bottom: 18px;">
+        Şiirlerim, yazılarım veya fotoğraflarım hakkındaki düşüncelerinizi ve sorularınızı aşağıdan paylaşabilirsiniz.
+      </p>
+      <form onsubmit="alert('Teşekkürler! Mesaj formu bağlantısını bir sonraki adımda e-postanıza bağlayacağız.'); return false;">
+        <input type="text" placeholder="Adınız Soyadınız" required>
+        <input type="email" placeholder="E-posta Adresiniz" required>
+        <textarea rows="4" placeholder="Yorumunuz veya sorunuz..." required></textarea>
