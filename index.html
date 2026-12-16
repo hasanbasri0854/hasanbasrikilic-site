@@ -23,7 +23,6 @@ h2{margin-top:0;color:#8c4a27;border-bottom:1px solid #e6e0d6;padding-bottom:10p
 button.kalp{background:#faf8f5;border:1px solid #e6e0d6;padding:6px 14px;border-radius:20px;cursor:pointer;font-family:inherit}
 button.kalp.aktif{border-color:#8c4a27;color:#8c4a27;background:#fdf6f2}
 .liste-btn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:#faf8f5;border:1px solid #e6e0d6;padding:13px 16px;margin-bottom:10px;border-radius:6px;font-family:inherit;font-size:1.05rem;color:#1c1a18;cursor:pointer}
-.liste-btn:hover{border-color:#8c4a27;color:#8c4a27;background:#fdf6f2}
 .geri-btn{background:#faf8f5;border:1px solid #e6e0d6;padding:6px 14px;border-radius:6px;font-family:inherit;font-size:0.9rem;color:#8c4a27;cursor:pointer;margin-bottom:18px}
 input,textarea{width:100%;padding:10px;margin-bottom:12px;border:1px solid #e6e0d6;border-radius:6px;font-family:inherit;box-sizing:border-box}
 button.gonder{background:#8c4a27;color:#fff;border:none;padding:10px 22px;border-radius:6px;cursor:pointer;font-family:inherit}
@@ -70,10 +69,11 @@ function listeYap(id){var a=document.getElementById(id),k=a.querySelectorAll('.k
 listeYap('yaziAlani');listeYap('siirAlani');
 function sekmeAc(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.remove('acik'));document.querySelectorAll('nav button').forEach(b=>b.classList.remove('aktif-sekme'));var a=document.getElementById(id);a.classList.add('acik');btn.classList.add('aktif-sekme');var l=a.querySelector('.baslik-listesi');if(l){l.style.display='block';a.querySelectorAll('.kutu').forEach(k=>k.style.display='none')}window.scrollTo(0,0)}
 function begen(b){var s=b.querySelector('span'),n=parseInt(s.textContent);b.classList.toggle('aktif');s.textContent=b.classList.contains('aktif')?n+1:n-1}
-document.getElementById('iletisimFormu').addEventListener('submit',function(e){e.preventDefault();var s=document.getElementById('sonuc');s.textContent="Gönderiliyor...";var u=['https:/','api.'+'web3forms'+'.com','submit'].join('/');fetch(u,{method:'POST',body:new FormData(this)}).then(r=>r.json()).then(d=>{if(d.success){s.textContent="Teşekkürler! Mesajınız başarıyla iletildi.";this.reset()}else{s.textContent="Hata oluştu."}}).catch(()=>{s.textContent="Bağlantı hatası."})});
+document.getElementById('iletisimFormu').addEventListener('submit',function(e){e.preventDefault();var s=document.getElementById('sonuc');s.textContent="Gönderiliyor...";fetch('https://'+'api.'+'web3forms'+'.com/submit',{method:'POST',body:new FormData(this)}).then(r=>r.json()).then(d=>{if(d.success){s.textContent="Teşekkürler! Mesajınız başarıyla iletildi.";this.reset()}else{s.textContent="Hata oluştu."}}).catch(()=>{s.textContent="Bağlantı hatası."})});
 </script>
 </body>
 </html>
+
 
 
 
