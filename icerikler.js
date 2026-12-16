@@ -40,3 +40,6 @@ document.getElementById('siirAlani').innerHTML = `
 İlk dizeler çok yakında burada yerini alacak...</div>
 <div class="begeni"><button class="kalp" onclick="begen(this)">♥ Şiiri Beğen (<span>1</span>)</button></div>
 `;
+Kodu dikkatli kullanın.
+
+
