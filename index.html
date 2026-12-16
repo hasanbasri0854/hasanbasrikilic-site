@@ -23,6 +23,7 @@ button.kalp{background:#faf8f5;border:1px solid #e6e0d6;padding:6px 14px;border-
 button.kalp.aktif{border-color:#8c4a27;color:#8c4a27;background:#fdf6f2}
 input,textarea{width:100%;padding:10px;margin-bottom:12px;border:1px solid #e6e0d6;border-radius:6px;font-family:inherit;box-sizing:border-box}
 button.gonder{background:#8c4a27;color:#fff;border:none;padding:10px 22px;border-radius:6px;cursor:pointer;font-family:inherit}
+#sonuc{margin-top:12px;font-weight:bold;color:#8c4a27}
 footer{text-align:center;padding:25px;color:#6e6a64;font-size:0.9rem}
 </style>
 </head>
@@ -73,20 +74,39 @@ footer{text-align:center;padding:25px;color:#6e6a64;font-size:0.9rem}
 </section>
 <section id="iletisim">
 <h2>Bana Yazın / Soru Sorun</h2>
-<form id="iletisimFormu" method="POST">
-<input type="hidden" name="_subject" value="hasanbasrikilic.net - Yeni Soru/Yorum Var!">
-<input type="hidden" name="_next" value="https://hasanbasrikilic.net">
-<input type="text" name="Ad_Soyad" placeholder="Adınız Soyadınız" required>
-<input type="email" name="Eposta" placeholder="E-posta Adresiniz" required>
-<textarea name="Mesaj" rows="4" placeholder="Yorumunuz veya sorunuz..." required></textarea>
+<form id="iletisimFormu">
+<input type="hidden" name="access_key" value="b4d8d034-647c-4293-aeb6-d33ed5a02543">
+<input type="hidden" name="subject" value="hasanbasrikilic.net - Yeni Soru veya Yorum">
+<input type="text" name="name" placeholder="Adınız Soyadınız" required>
+<input type="email" name="email" placeholder="E-posta Adresiniz" required>
+<textarea name="message" rows="4" placeholder="Yorumunuz veya sorunuz..." required></textarea>
 <button class="gonder" type="submit">Mesajı Gönder</button>
+<div id="sonuc"></div>
 </form>
 </section>
 </main>
 <footer>© 2026 Hasan Basri Kılıç • hasanbasrikilic.net</footer>
 <script>
-document.getElementById('iletisimFormu').action = 'https://formsubmit.co' + 'hbasrik' + '@' + 'hotmail.com';
 function begen(b){var s=b.querySelector('span');var n=parseInt(s.textContent);if(b.classList.contains('aktif')){b.classList.remove('aktif');s.textContent=n-1}else{b.classList.add('aktif');s.textContent=n+1}}
+document.getElementById('iletisimFormu').addEventListener('submit', function(e){
+  e.preventDefault();
+  var sonuc = document.getElementById('sonuc');
+  sonuc.textContent = "Gönderiliyor...";
+  fetch('https://web3forms.com', {
+    method: 'POST',
+    body: new FormData(this)
+  })
+  .then(res => res.json())
+  .then(data => {
+    if(data.success){
+      sonuc.textContent = "Teşekkürler! Mesajınız başarıyla iletildi.";
+      this.reset();
+    } else {
+      sonuc.textContent = "Bir hata oluştu, lütfen tekrar deneyin.";
+    }
+  })
+  .catch(() => { sonuc.textContent = "Bağlantı hatası oluştu."; });
+});
 </script>
 </body>
 </html>
