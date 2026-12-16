@@ -90,6 +90,41 @@
       border-radius: 6px;
       margin-bottom: 2.5rem;
     }
+    .siir-baslik-kutu {
+      background: #F2EFE9;
+      padding: 1.2rem 1.8rem;
+      border: 1px solid #DCD7CD;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      transition: all 0.2s;
+    }
+    .siir-baslik-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: #2C4A3E;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0;
+    }
+    .siir-baslik-btn:hover {
+      color: #162620;
+    }
+    .siir-icerik-alani {
+      display: none;
+      margin-top: 1.2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid #DCD7CD;
+    }
+    .siir-icerik-alani.acik {
+      display: block;
+    }
     .siir {
       border-left: 3px solid #2C4A3E;
       padding-left: 1.5rem;
@@ -182,43 +217,8 @@
       h1 { font-size: 2.2rem; }
       nav a { display: inline-block; margin: 0.3rem 0.6rem; }
       .kutu { padding: 1.2rem; }
+      .siir-baslik-btn { font-size: 1.15rem; }
     }
-        .siir-baslik-kutu {
-      background: #F2EFE9;
-      padding: 1.2rem 1.8rem;
-      border: 1px solid #DCD7CD;
-      border-radius: 6px;
-      margin-bottom: 1rem;
-      transition: all 0.2s;
-    }
-    .siir-baslik-btn {
-      width: 100%;
-      background: none;
-      border: none;
-      text-align: left;
-      font-family: 'Playfair Display', serif;
-      font-size: 1.35rem;
-      color: #2C4A3E;
-      font-weight: bold;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0;
-    }
-    .siir-baslik-btn:hover {
-      color: #162620;
-    }
-    .siir-icerik-alani {
-      display: none;
-      margin-top: 1.2rem;
-      padding-top: 1.2rem;
-      border-top: 1px solid #DCD7CD;
-    }
-    .siir-icerik-alani.acik {
-      display: block;
-    }
-
   </style>
 </head>
 <body>
@@ -299,6 +299,18 @@
     }
   }
 
+  function siirAcKapa(idx, btn) {
+    const icerik = document.getElementById("siir-icerik-" + idx);
+    const okIsareti = btn.querySelector("span:last-child");
+    if (icerik.classList.contains("acik")) {
+      icerik.classList.remove("acik");
+      okIsareti.textContent = "Oku ▾";
+    } else {
+      icerik.classList.add("acik");
+      okIsareti.textContent = "Kapat ▴";
+    }
+  }
+
   async function siirleriYukle() {
     const dosyalar = new Array("siirler.js", "siirler1.js", "siirler2.js");
     let tumSiirler = new Array();
@@ -334,14 +346,19 @@
 
     const siirAlani = document.getElementById("siirAlani");
     if (siirAlani && benzersiz.length > 0) {
-      siirAlani.innerHTML = benzersiz.map(s => `
-        <div class="kutu">
-          <h3>${s.baslik || ""}</h3>
-          <div class="siir">${s.metin || ""}</div>
-          <div class="imza">${s.tarih ? s.tarih + "<br>" : ""}Hasan Basri Kılıç</div>
-          <div class="begeni">
-            <button class="kalp" onclick="begen(this)">♥ Şiiri Beğen (<span>1</span>)</button>
-            <small>Şiir</small>
+      siirAlani.innerHTML = benzersiz.map((s, idx) => `
+        <div class="siir-baslik-kutu">
+          <button class="siir-baslik-btn" onclick="siirAcKapa(${idx}, this)">
+            <span>${s.baslik || "İsimsiz Şiir"}</span>
+            <span style="font-size: 0.9rem; font-family: 'Lora', serif; font-weight: normal;">Oku ▾</span>
+          </button>
+          <div id="siir-icerik-${idx}" class="siir-icerik-alani">
+            <div class="siir">${s.metin || ""}</div>
+            <div class="imza">${s.tarih ? s.tarih + "<br>" : ""}Hasan Basri Kılıç</div>
+            <div class="begeni">
+              <button class="kalp" onclick="begen(this)">♥ Şiiri Beğen (<span>1</span>)</button>
+              <small>Şiir</small>
+            </div>
           </div>
         </div>
       `).join("");
@@ -349,53 +366,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function() {
-    const bolumler = document.querySelectorAll("main section");
-    const linkler = document.querySelectorAll("nav a");
 
-    function sekmeAc(id) {
-      bolumler.forEach(s => s.classList.remove("aktif"));
-      linkler.forEach(l => l.classList.remove("aktif-link"));
-      const hedef = document.querySelector(id);
-      const aktifLink = document.querySelector('nav a[href="' + id + '"]');
-      if (hedef) hedef.classList.add("aktif");
-      if (aktifLink) aktifLink.classList.add("aktif-link");
-    }
-
-    linkler.forEach(link => {
-      link.addEventListener("click", function(e) {
-        e.preventDefault();
-        const hedefId = this.getAttribute("href");
-        sekmeAc(hedefId);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-    });
-
-    siirleriYukle();
-
-    const fotoAlani = document.getElementById("fotoAlani");
-    if (fotoAlani && typeof yerler !== "undefined" && fotoAlani.innerHTML.trim() === "") {
-      const jpgOlanlar = "1,2,3,4".split(",");
-      let html = "";
-      for (let i = 1; i <= 71; i++) {
-        if (i === 37) continue;
-        const uzanti = jpgOlanlar.includes(String(i)) ? "jpg" : "jpeg";
-        const aciklama = yerler[i] || "";
-        html += `
-          <figure>
-            <img src="foto${i}.${uzanti}" alt="${aciklama}" loading="lazy">
-            ${aciklama ? `<figcaption>${aciklama}</figcaption>` : ""}
-          </figure>
-        `;
-      }
-      fotoAlani.innerHTML = html;
-    }
-  });
-</script>
-
-</body>
-</html>
-
-     
      
   
 
