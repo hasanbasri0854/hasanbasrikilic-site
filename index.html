@@ -264,17 +264,19 @@
   }
 
   async function siirleriYukle() {
-    const dosyalar = ["siirler.js", "siirler1.js", "siirler2.js"];
-    let tumSiirler = [];
+    const dosyalar = new Array("siirler.js", "siirler1.js", "siirler2.js");
+    let tumSiirler = new Array();
 
     for (const dosya of dosyalar) {
       try {
         const yanit = await fetch(dosya);
         if (!yanit.ok) continue;
         const metin = await yanit.text();
-        const eslesme = metin.match(/\[[\s\S]*\]/);
-        if (eslesme) {
-          const parcaListe = (new Function("return " + eslesme[0]))();
+        const baslangic = metin.indexOf("[");
+        const bitis = metin.lastIndexOf("]");
+        if (baslangic !== -1 && bitis !== -1) {
+          const diziMetni = metin.substring(baslangic, bitis + 1);
+          const parcaListe = (new Function("return " + diziMetni))();
           if (Array.isArray(parcaListe)) {
             tumSiirler = tumSiirler.concat(parcaListe);
           }
@@ -284,7 +286,7 @@
       }
     }
 
-    const benzersiz = [];
+    const benzersiz = new Array();
     const gorulenler = new Set();
     for (const s of tumSiirler) {
       const anahtar = (s.baslik || "").trim();
@@ -336,11 +338,11 @@
 
     const fotoAlani = document.getElementById("fotoAlani");
     if (fotoAlani && typeof yerler !== "undefined" && fotoAlani.innerHTML.trim() === "") {
-      const jpgOlanlar =;
+      const jpgOlanlar = "1,2,3,4".split(",");
       let html = "";
       for (let i = 1; i <= 71; i++) {
         if (i === 37) continue;
-        const uzanti = jpgOlanlar.includes(i) ? "jpg" : "jpeg";
+        const uzanti = jpgOlanlar.includes(String(i)) ? "jpg" : "jpeg";
         const aciklama = yerler[i] || "";
         html += `
           <figure>
@@ -357,9 +359,10 @@
 </body>
 </html>
 
-        
-     
-     
+      
+
+   
+ 
 
   
     
