@@ -41,13 +41,20 @@
       text-transform: uppercase;
       font-size: 0.85rem;
       letter-spacing: 0.5px;
+      padding-bottom: 4px;
+      cursor: pointer;
     }
-    nav a:hover {
+    nav a:hover, nav a.aktif-link {
       text-decoration: underline;
+      color: #162620;
     }
     section {
-      padding: 3.5rem 0;
+      display: none;
+      padding: 3rem 0;
       border-bottom: 1px solid #DCD7CD;
+    }
+    section.aktif {
+      display: block;
     }
     h2 {
       font-family: 'Playfair Display', serif;
@@ -58,7 +65,7 @@
     h3 {
       font-family: 'Playfair Display', serif;
       color: #2C4A3E;
-      font-size: 1.4rem;
+      font-size: 1.5rem;
       margin-top: 0;
     }
     .kapak-foto {
@@ -120,6 +127,27 @@
       background: #2C4A3E;
       color: #fff;
     }
+    figure {
+      margin: 0 0 2.5rem 0;
+      text-align: center;
+      background: #F2EFE9;
+      padding: 1.2rem;
+      border-radius: 8px;
+      border: 1px solid #DCD7CD;
+    }
+    figure img {
+      width: 100%;
+      max-height: 560px;
+      object-fit: contain;
+      background: #F9F7F2;
+      border-radius: 6px;
+    }
+    figcaption {
+      font-size: 0.95rem;
+      color: #5C5952;
+      font-style: italic;
+      margin-top: 10px;
+    }
     input, textarea {
       width: 100%;
       box-sizing: border-box;
@@ -163,7 +191,7 @@
   <h1>Hasan Basri Kılıç</h1>
   <p class="sub">Şiirler, Yazılar ve Kadrajımdan Kareler</p>
   <nav>
-    <a href="#hakkimda">Hakkımda</a>
+    <a href="#hakkimda" class="aktif-link">Hakkımda</a>
     <a href="#yazilarim">Yazılarım</a>
     <a href="#siirlerim">Şiirlerim</a>
     <a href="#fotograflar">Fotoğraflar</a>
@@ -172,78 +200,167 @@
 </header>
 
 <main>
-  <section id="hakkimda">
+  <!-- HAKKIMDA -->
+  <section id="hakkimda" class="aktif">
     <h2>Biraz Benden...</h2>
     <img src="kapak.png.jpeg" alt="Artvin Borçka" class="kapak-foto">
     <p class="kapak-not"><em>Memleketim Artvin Borçka'nın yeşilinden...</em></p>
     <div id="bioAlani" class="kutu"></div>
   </section>
 
+  <!-- YAZILARIM -->
   <section id="yazilarim">
     <h2>Denemeler &amp; Yazılar</h2>
     <div id="yaziAlani"></div>
   </section>
 
+  <!-- ŞİİRLERİM -->
   <section id="siirlerim">
     <h2>Şiirlerim</h2>
     <div id="siirAlani"></div>
   </section>
 
+  <!-- FOTOĞRAFLAR -->
   <section id="fotograflar">
     <h2>Kadrajımdan Kareler</h2>
-    <div id="galeriAlani"></div>
+    <div id="fotoAlani"></div>
   </section>
 
+  <!-- İLETİŞİM -->
   <section id="iletisim">
-    <h2>Bana Yazın / Soru Sorun</h2>
-    <form onsubmit="event.preventDefault(); alert('Mesajınız için teşekkürler! İletişim formu şu an yapım aşamasındadır.');">
-      <input type="text" placeholder="Adınız" required>
-      <input type="email" placeholder="E-posta" required>
-      <textarea rows="4" placeholder="Mesajınız" required></textarea>
-      <button type="submit">Mesajı Gönder</button>
-    </form>
+    <h2>Soru, Görüş &amp; Yorumlarınız</h2>
+    <div class="kutu">
+      <form action="https://formsubmit.co" method="POST">
+        <label>Adınız Soyadınız</label>
+        <input type="text" name="name" required placeholder="Adınızı yazın...">
+        <label>E-posta Adresiniz</label>
+        <input type="email" name="email" required placeholder="E-posta adresiniz...">
+        <label>Mesajınız / Yorumunuz</label>
+        <textarea name="message" rows="5" required placeholder="Düşüncelerinizi buraya yazabilirsiniz..."></textarea>
+        <button type="submit">Gönder</button>
+      </form>
+    </div>
   </section>
 </main>
 
-<footer>© 2026 Hasan Basri Kılıç • hasanbasrikilic.net</footer>
+<footer>
+  © 2026 Hasan Basri Kılıç — Tüm Hakları Saklıdır.
+</footer>
+
+<script src="icerikler.js"></script>
+<script src="fotograflar.js"></script>
 
 <script>
   function begen(btn) {
-    const span = btn.querySelector('span');
-    let sayi = parseInt(span.textContent, 10);
-    if (!btn.classList.contains('begenildi')) {
+    const span = btn.querySelector("span");
+    let sayi = parseInt(span.textContent) || 1;
+    if (!btn.classList.contains("begenildi")) {
+      btn.classList.add("begenildi");
       span.textContent = sayi + 1;
-      btn.classList.add('begenildi');
     } else {
+      btn.classList.remove("begenildi");
       span.textContent = sayi - 1;
-      btn.classList.remove('begenildi');
     }
   }
 
-  document.getElementById('bioAlani').innerHTML = `
-    <div class="yazi">
-      <p>74 yılının çiçekli böcekli bahar ayında, Mayıs’ın orta yerinde, aynı zamanda nenem olan ebem Asiye’nin şaplağıyla kendi isteğim dışında merhaba dedim dünyaya... :)</p>
-      <p>Çocukluğum, betondan uzak kimi zaman ahırdaki süt deposu KARAKIZ’la kimi zaman ikiz köpeklerimiz Türkeş ve Evren’le oynayarak geçti. Sizlerin yıllar sonra Canan Karatay’dan dinlediğiniz doğal beslenmeye ben, elimde sobada pişen sıcak ekmeğe Karakız’ın sütünden sapsarı yağ üreten nenemin emeğini sürerek 5 yaşında başladım.</p>
-      <p>Temel Dedemden Asiye Nenemden başlayıp kardeşlerime dek toplamda 10-15 kişilik bir ev ortamında hiç yalnızlık çekmeden geçirdim günlerimi; zaten o yıllarda henüz depresyon icat edilmemiş, trip TDK’ya girmemişti.</p>
-      <p>Bunca güzel ayrıntının yanında, erken büyümemize sebep tuhaf ve baskı dolu günlere de şahitlik yaptım. Her gece bir köy evinin etrafını saran jandarmalar, Tolstoy kim diye soran geri zekâlı bir karakol komutanı, fındık bahçemize gömdüğümüz binlerce kitap dolu teneke kutu ve 9 günlük işkence zulmünden dönüşünde tanıyamadığım bir baba gerçeği...! Yani bu ülkede faşizm hiç sönmeyen bir ateş gibi, sırası gelen illa tadıyor ucundan, tıpkı benim çocukluğumdaki gibi.</p>
-      <p>Amcamın çeke çeke uzattığı kulağımın acısını dindirmek için 6 yaşında gazete köşesi okuyacak kıvama gelmiştim. O zamandan kalma okumak, yazmak, karalamak aşkım. Anladım ki birilerine anlatamayacak buhranlarınız, aşklarınız, sevdalarınız, tutkularınız varsa bunu bertaraf etmenin tek yolu yazmak; kelimelere hapsedip, gün yüzü görmeyen yatak altı defterlere tıkmak gerek...</p>
-      <p>Herkesin dilinde pelesenk olmuş bir laf vardır ya “eskiden çok güzeldi her şey” diye başlayan; işte ben o “eski”nin içinden gelenlerdenim. Dedemin radyosunda konuşan herifi bulmak için o mıknatıslı kısmı darmadağın edişimden tutun da lamba ışığında fındık seçmeye, soba başında uyumaya, tarlaya koşan öküze acımaktan, elleriyle çay toplayan büyüklerime, sepetle ineğine yaprak taşıyan nenemden, çay bahçesinin başında aniden beliren ayı yavrusuna, amcamın oltasında çırpınan kırmızı benekli alabalıktan, çay alım yerinde her akşam kan ter top oynayıp gece karanlığında korkarak eve dönüşüme, Hopa’da limana yanaşan her gemiyi babamın sanmamdan, amcamın Kıbrıs’tan getirdiği pilli arabama, nenemin kendir tohumu urganından salıncak kurmaktan, köye dikilen ilk elektrik direklerine şahitlik etmeye kadar o “eski”nin ta kendisiyim.</p>
-      <p>Gerisi bildiğiniz gibi okul, okul, okul ve sınavlar ve ver elini gurbetin şafağı; bir tarafta Ahmet Kaya, bir tarafta yeni yetme Kazım Koyuncu ve arada bir aşkımıza maya çalan İbrahim Tatlıses’in “Sarhoş”u... Ve hızla çöken bir sistemi, dize düşen bir devleti ve onun bitmez tükenmez rantını kovalayan siyasileri gözlemlemek...</p>
-      <p>Şimdilik bu kadarını bilin ki; hiçbir anımda pişmanlık yok, zira çok güzel insanlarla kesişti yollarım. Artvin Borçka Çaylı köyünden bugüne Sapanca’ya dek…</p>
-      <div class="imza">Sevgilerimle...<br>Hasan Basri KILIÇ</div>
-    </div>
-    <div class="begeni">
-      <button class="kalp" onclick="begen(this)">♥ Yazıyı Beğen (<span>1</span>)</button>
-      <small>Artvin Borçka — Sapanca</small>
-    </div>`;
+  async function siirleriYukle() {
+    const dosyalar = ["siirler.js", "siirler1.js", "siirler2.js"];
+    let tumSiirler = [];
 
-  document.getElementById('yaziAlani').innerHTML = `
-    <div class="kutu yazi">
-      <h3>Sevgiye Dair</h3>
-      <p>Sevgi nedir diye kocaman bir soru sorsak eminim sayfalarca cevap alırız karşımızdakilerden. Sahiden nedir sevgi? Nerede bulunur, nerede saklanır, onu elde etmek nasıl bir şeydir ve bu çözümü zor bulmacanın sayfalarında neler gizlidir?</p>
+    for (const dosya of dosyalar) {
+      try {
+        const yanit = await fetch(dosya);
+        if (!yanit.ok) continue;
+        const metin = await yanit.text();
+        const eslesme = metin.match(/\[[\s\S]*\]/);
+        if (eslesme) {
+          const parcaListe = (new Function("return " + eslesme[0]))();
+          if (Array.isArray(parcaListe)) {
+            tumSiirler = tumSiirler.concat(parcaListe);
+          }
+        }
+      } catch (e) {
+        console.warn(dosya + " okunamadı:", e);
+      }
+    }
 
+    const benzersiz = [];
+    const gorulenler = new Set();
+    for (const s of tumSiirler) {
+      const anahtar = (s.baslik || "").trim();
+      if (!gorulenler.has(anahtar)) {
+        gorulenler.add(anahtar);
+        benzersiz.push(s);
+      }
+    }
 
+    const siirAlani = document.getElementById("siirAlani");
+    if (siirAlani && benzersiz.length > 0) {
+      siirAlani.innerHTML = benzersiz.map(s => `
+        <div class="kutu">
+          <h3>${s.baslik || ""}</h3>
+          <div class="siir">${s.metin || ""}</div>
+          <div class="imza">${s.tarih ? s.tarih + "<br>" : ""}Hasan Basri Kılıç</div>
+          <div class="begeni">
+            <button class="kalp" onclick="begen(this)">♥ Şiiri Beğen (<span>1</span>)</button>
+            <small>Şiir</small>
+          </div>
+        </div>
+      `).join("");
+    }
+  }
 
+  document.addEventListener("DOMContentLoaded", function() {
+    const bolumler = document.querySelectorAll("main section");
+    const linkler = document.querySelectorAll("nav a");
+
+    function sekmeAc(id) {
+      bolumler.forEach(s => s.classList.remove("aktif"));
+      linkler.forEach(l => l.classList.remove("aktif-link"));
+      const hedef = document.querySelector(id);
+      const aktifLink = document.querySelector('nav a[href="' + id + '"]');
+      if (hedef) hedef.classList.add("aktif");
+      if (aktifLink) aktifLink.classList.add("aktif-link");
+    }
+
+    linkler.forEach(link => {
+      link.addEventListener("click", function(e) {
+        e.preventDefault();
+        const hedefId = this.getAttribute("href");
+        sekmeAc(hedefId);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    siirleriYukle();
+
+    const fotoAlani = document.getElementById("fotoAlani");
+    if (fotoAlani && typeof yerler !== "undefined" && fotoAlani.innerHTML.trim() === "") {
+      const jpgOlanlar =;
+      let html = "";
+      for (let i = 1; i <= 71; i++) {
+        if (i === 37) continue;
+        const uzanti = jpgOlanlar.includes(i) ? "jpg" : "jpeg";
+        const aciklama = yerler[i] || "";
+        html += `
+          <figure>
+            <img src="foto${i}.${uzanti}" alt="${aciklama}" loading="lazy">
+            ${aciklama ? `<figcaption>${aciklama}</figcaption>` : ""}
+          </figure>
+        `;
+      }
+      fotoAlani.innerHTML = html;
+    }
+  });
+</script>
+
+</body>
+</html>
+
+  
+   
+  
+    
 
     
  
