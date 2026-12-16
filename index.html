@@ -14,11 +14,11 @@ body{font-family:Georgia,serif;background:#faf8f5;color:#2b2927;margin:0;line-he
 <section id="hakkimda" class="acik"><h2>Biraz Benden...</h2><img src="kapak.png.jpeg" class="kapak" alt="Artvin Borçka"><div id="bioAlani"></div></section>
 <section id="yazilar"><h2>Denemeler &amp; Yazılar</h2><div id="yaziAlani"></div></section>
 <section id="siirler"><h2>Şiirlerim</h2><div id="siirAlani"></div></section>
-<section id="fotograflar"><h2>Kadrajımdan Kareler</h2><img src="kapak.png.jpeg" class="kapak" alt="Artvin Borçka"><p><i>Memleketim Artvin Borçka’nın yeşilinden...</i></p></section>
+<section id="fotograflar"><h2>Kadrajımdan Kareler</h2><img src="kapak.png.jpeg" class="kapak" alt="Artvin Borçka"><p style="text-align:center;margin-bottom:25px"><i>Memleketim Artvin Borçka’nın yeşilinden...</i></p><div id="galeriAlani"></div></section>
 <section id="iletisim"><h2>Bana Yazın / Soru Sorun</h2><form id="f"><input type="hidden" name="access_key" value="b4d8d034-647c-4293-aeb6-d33ed5a02543"><input type="text" name="name" placeholder="Adınız Soyadınız" required><input type="email" name="email" placeholder="E-posta Adresiniz" required><textarea name="message" rows="4" placeholder="Yorumunuz veya sorunuz..." required></textarea><button class="gonder" type="submit">Mesajı Gönder</button><div id="sonuc"></div></form></section>
 </main>
 <footer>© 2026 Hasan Basri Kılıç • hasanbasrikilic.net</footer>
-<script src="icerikler.js"></script><script src="siirler1.js"></script><script src="siirler2.js"></script>
+<script src="icerikler.js"></script><script src="siirler1.js"></script><script src="siirler2.js"></script><script src="fotograflar.js"></script>
 <script>
 function liste(id){var a=document.getElementById(id);if(!a)return;var k=a.querySelectorAll('.kutu');if(!k.length)return;var l=document.createElement('div');l.className='bl';k.forEach(function(x,i){var b=document.createElement('button');b.className='liste-btn';b.innerHTML='<b>'+(i+1)+'. '+x.querySelector('h3').textContent+'</b><span>Oku →</span>';b.onclick=function(){l.style.display='none';x.style.display='block'};l.appendChild(b);var g=document.createElement('button');g.className='geri-btn';g.textContent='← Listeye Dön';g.onclick=function(){x.style.display='none';l.style.display='block'};x.insertBefore(g,x.firstChild);x.style.display='none'});a.insertBefore(l,a.firstChild)}
 liste('yaziAlani');liste('siirAlani');
@@ -28,7 +28,6 @@ document.getElementById('f').onsubmit=function(e){e.preventDefault();var s=docum
 </script>
 </body>
 </html>
-
 
 
 
