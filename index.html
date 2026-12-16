@@ -73,7 +73,7 @@ footer{text-align:center;padding:25px;color:#6e6a64;font-size:0.9rem}
 </section>
 <section id="iletisim">
 <h2>Bana Yazın / Soru Sorun</h2>
-<form action="https://formsubmit.co" method="POST">/hbasrik@hotmail.com
+<form id="iletisimFormu" method="POST">
 <input type="hidden" name="_subject" value="hasanbasrikilic.net - Yeni Soru/Yorum Var!">
 <input type="hidden" name="_next" value="https://hasanbasrikilic.net">
 <input type="text" name="Ad_Soyad" placeholder="Adınız Soyadınız" required>
@@ -85,8 +85,14 @@ footer{text-align:center;padding:25px;color:#6e6a64;font-size:0.9rem}
 </main>
 <footer>© 2026 Hasan Basri Kılıç • hasanbasrikilic.net</footer>
 <script>
+document.getElementById('iletisimFormu').action = 'https://formsubmit.co' + 'hbasrik' + '@' + 'hotmail.com';
 function begen(b){var s=b.querySelector('span');var n=parseInt(s.textContent);if(b.classList.contains('aktif')){b.classList.remove('aktif');s.textContent=n-1}else{b.classList.add('aktif');s.textContent=n+1}}
 </script>
+</body>
+</html>
+
+
+
 
 
 
