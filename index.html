@@ -7,8 +7,6 @@
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
-  section { display: none; }
-    section.aktif { display: block; }
   <style>
     body {
       background: #F9F7F2;
@@ -60,7 +58,7 @@
     h3 {
       font-family: 'Playfair Display', serif;
       color: #2C4A3E;
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       margin-top: 0;
     }
     .kapak-foto {
@@ -122,24 +120,6 @@
       background: #2C4A3E;
       color: #fff;
     }
-    figure {
-      margin: 0 0 28px 0;
-      text-align: center;
-    }
-    figure img {
-      width: 100%;
-      max-height: 480px;
-      object-fit: contain;
-      background: #f4f1ea;
-      border-radius: 8px;
-      border: 1px solid #e6e0d6;
-    }
-    figcaption {
-      font-size: 0.9rem;
-      color: #6e6a64;
-      font-style: italic;
-      margin-top: 8px;
-    }
     input, textarea {
       width: 100%;
       box-sizing: border-box;
@@ -170,32 +150,6 @@
       font-size: 0.85rem;
     }
     @media (max-width: 600px) {
-      <script>
-  document.addEventListener("DOMContentLoaded", function() {
-    const bolumler = document.querySelectorAll("main section");
-    const linkler = document.querySelectorAll("nav a");
-
-    function sekmeAc(id) {
-      bolumler.forEach(s => s.classList.remove("aktif"));
-      const hedef = document.querySelector(id);
-      if (hedef) hedef.classList.add("aktif");
-    }
-
-    // Sayfa ilk açıldığında sadece Hakkımda bölümünü göster
-    sekmeAc("#hakkimda");
-
-    // Menüdeki linklere tıklandığında ilgili bölümü aç
-    linkler.forEach(link => {
-      link.addEventListener("click", function(e) {
-        e.preventDefault();
-        const hedefId = this.getAttribute("href");
-        sekmeAc(hedefId);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-    });
-  });
-</script>
-
       body { padding: 1rem; }
       h1 { font-size: 2.2rem; }
       nav a { display: inline-block; margin: 0.3rem 0.6rem; }
@@ -218,12 +172,56 @@
 </header>
 
 <main>
-  <!-- HAKKIMDA -->
   <section id="hakkimda">
     <h2>Biraz Benden...</h2>
     <img src="kapak.png.jpeg" alt="Artvin Borçka" class="kapak-foto">
     <p class="kapak-not"><em>Memleketim Artvin Borçka'nın yeşilinden...</em></p>
-    <div class="kutu yazi">
+    <div id="bioAlani" class="kutu"></div>
+  </section>
+
+  <section id="yazilarim">
+    <h2>Denemeler &amp; Yazılar</h2>
+    <div id="yaziAlani"></div>
+  </section>
+
+  <section id="siirlerim">
+    <h2>Şiirlerim</h2>
+    <div id="siirAlani"></div>
+  </section>
+
+  <section id="fotograflar">
+    <h2>Kadrajımdan Kareler</h2>
+    <div id="galeriAlani"></div>
+  </section>
+
+  <section id="iletisim">
+    <h2>Bana Yazın / Soru Sorun</h2>
+    <form onsubmit="event.preventDefault(); alert('Mesajınız için teşekkürler! İletişim formu şu an yapım aşamasındadır.');">
+      <input type="text" placeholder="Adınız" required>
+      <input type="email" placeholder="E-posta" required>
+      <textarea rows="4" placeholder="Mesajınız" required></textarea>
+      <button type="submit">Mesajı Gönder</button>
+    </form>
+  </section>
+</main>
+
+<footer>© 2026 Hasan Basri Kılıç • hasanbasrikilic.net</footer>
+
+<script>
+  function begen(btn) {
+    const span = btn.querySelector('span');
+    let sayi = parseInt(span.textContent, 10);
+    if (!btn.classList.contains('begenildi')) {
+      span.textContent = sayi + 1;
+      btn.classList.add('begenildi');
+    } else {
+      span.textContent = sayi - 1;
+      btn.classList.remove('begenildi');
+    }
+  }
+
+  document.getElementById('bioAlani').innerHTML = `
+    <div class="yazi">
       <p>74 yılının çiçekli böcekli bahar ayında, Mayıs’ın orta yerinde, aynı zamanda nenem olan ebem Asiye’nin şaplağıyla kendi isteğim dışında merhaba dedim dünyaya... :)</p>
       <p>Çocukluğum, betondan uzak kimi zaman ahırdaki süt deposu KARAKIZ’la kimi zaman ikiz köpeklerimiz Türkeş ve Evren’le oynayarak geçti. Sizlerin yıllar sonra Canan Karatay’dan dinlediğiniz doğal beslenmeye ben, elimde sobada pişen sıcak ekmeğe Karakız’ın sütünden sapsarı yağ üreten nenemin emeğini sürerek 5 yaşında başladım.</p>
       <p>Temel Dedemden Asiye Nenemden başlayıp kardeşlerime dek toplamda 10-15 kişilik bir ev ortamında hiç yalnızlık çekmeden geçirdim günlerimi; zaten o yıllarda henüz depresyon icat edilmemiş, trip TDK’ya girmemişti.</p>
@@ -233,26 +231,125 @@
       <p>Gerisi bildiğiniz gibi okul, okul, okul ve sınavlar ve ver elini gurbetin şafağı; bir tarafta Ahmet Kaya, bir tarafta yeni yetme Kazım Koyuncu ve arada bir aşkımıza maya çalan İbrahim Tatlıses’in “Sarhoş”u... Ve hızla çöken bir sistemi, dize düşen bir devleti ve onun bitmez tükenmez rantını kovalayan siyasileri gözlemlemek...</p>
       <p>Şimdilik bu kadarını bilin ki; hiçbir anımda pişmanlık yok, zira çok güzel insanlarla kesişti yollarım. Artvin Borçka Çaylı köyünden bugüne Sapanca’ya dek…</p>
       <div class="imza">Sevgilerimle...<br>Hasan Basri KILIÇ</div>
-      <div class="begeni">
-        <button class="kalp" onclick="begen(this)">♥ Yazıyı Beğen (<span>1</span>)</button>
-        <small>Artvin Borçka — Sapanca</small>
-      </div>
     </div>
-  </section>
+    <div class="begeni">
+      <button class="kalp" onclick="begen(this)">♥ Yazıyı Beğen (<span>1</span>)</button>
+      <small>Artvin Borçka — Sapanca</small>
+    </div>`;
 
-  <!-- YAZILARIM -->
-  <section id="yazilarim">
-    <h2>Denemeler &amp; Yazılar</h2>
-
+  document.getElementById('yaziAlani').innerHTML = `
     <div class="kutu yazi">
       <h3>Sevgiye Dair</h3>
       <p>Sevgi nedir diye kocaman bir soru sorsak eminim sayfalarca cevap alırız karşımızdakilerden. Sahiden nedir sevgi? Nerede bulunur, nerede saklanır, onu elde etmek nasıl bir şeydir ve bu çözümü zor bulmacanın sayfalarında neler gizlidir?</p>
-      <p>Sevgi ilk üç harfinden ibaret bir sevmek midir sadece? Bu kadar basit midir o karmaşık duygu acaba? Elbette ki o üç harfin çok katkısı vardır bu söze. Sevgi en başta sevmekten geçen bir güzergâhın başlangıcıdır. Her ne kadar son zamanlarda yozlaşmış olsa da sevgide ilk şarttır sevmek. Ayının yavrusunu sevmesi de bu dünyaya ait bir sevgi zerreciğidir, erkeğin kadınını sevmesi de. Sevgi sadece sevmek değildir; bazen gülümseyerek seyrettiğimiz birçok şey de sevgidir. Bir annenin çocuğunu emzirmesini izlemek ve o yeni hayata tat veren anneye gülümsemek de sevgidir. Sevgi en çok da acıma duygusuna kardeştir. Fakat bu asla "ne kadar acı o kadar sevgi" demek değildir; aksine birçok acılarımızdan sevgiyle kurtuluruz. Acıların baş belasıdır sevgi. Sevgi Havva’nın elmasını Adem’le paylaşmasıyla başlayan bir süreçtir aslında. Sevgi için en önemli ayıraç paylaşmaktır. Paylaştıkça çoğalır sevgi. Bazen aç bir çocukla ekmeği paylaşmak, bazen zengin fakat mutsuz biriyle mutluluğu paylaşmaktır. Olanı olmayanınkiyle birleştirmektir sevgi.</p>
-      <p>Sevgi tabiatta her yerde bulunacak kadar çokça var olan bir olgudur. Bir kelebeğin kanadında saklanır gün bitinceye kadar ya da bir yamaçta takılı kalmış bir uçurtmadır sevgi. Sevgi içeriği çok renkli fakat kendisi renksiz bir duygudur. Afrikalı siyahi çocukla Avrupalı beyaz bir çocuğun sevgisinde renksel bir ayrım yoktur; aksine o iki rengin kaynaşması kadar gökkuşağı hoyratlığı doludur sevgi. İçinde her renkten, her insandan, her ırktan, her dinden bir tutam birliktelik barındırır sevgi.</p>
+
+
+
+
+    
+ 
+   
+   
+   
+ 
+   
+  
+   
 
   
+ 
+    
+    
+
+  
+   
+      
+  
+    
   
   
+
+   
+   
+
+
+  
+   
+
+       
+
+ 
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+  
+
+
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     
+
+
+
+
+
+
+
+
+
+
+
+ 
+  
+     
+  
+ 
+
+  
+      
+   
+  
+  
+
+   
+    
+     
+
+   
+ 
+   
   
     
  
