@@ -92,7 +92,7 @@ document.getElementById('iletisimFormu').addEventListener('submit', function(e){
   e.preventDefault();
   var sonuc = document.getElementById('sonuc');
   sonuc.textContent = "Gönderiliyor...";
-  fetch('https://web3forms.com', {
+  fetch('https://' + 'https://web3forms.com', {
     method: 'POST',
     body: new FormData(this)
   })
