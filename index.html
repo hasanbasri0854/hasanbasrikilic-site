@@ -20,12 +20,15 @@ h2{margin-top:0;color:#8c4a27;border-bottom:1px solid #e6e0d6;padding-bottom:10p
 h3{color:#1c1a18;margin-bottom:12px;font-size:1.3rem}
 .yazi p{text-indent:1.4em;margin-bottom:15px}
 .imza{text-align:right;font-style:italic;font-weight:bold;margin-top:20px}
-.kutu{padding-bottom:25px;margin-bottom:25px;border-bottom:1px solid #e6e0d6}
-.kutu:last-child{border-bottom:none;padding-bottom:0;margin-bottom:0}
 .siir{white-space:pre-line;font-style:italic;padding-left:15px;border-left:3px solid #8c4a27}
 .begeni{margin-top:20px;padding-top:12px;border-top:1px dashed #e6e0d6;display:flex;justify-content:space-between;align-items:center}
 button.kalp{background:#faf8f5;border:1px solid #e6e0d6;padding:6px 14px;border-radius:20px;cursor:pointer;font-family:inherit}
 button.kalp.aktif{border-color:#8c4a27;color:#8c4a27;background:#fdf6f2}
+.liste-btn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:#faf8f5;border:1px solid #e6e0d6;padding:14px 18px;margin-bottom:10px;border-radius:6px;font-family:inherit;font-size:1.05rem;color:#1c1a18;cursor:pointer;transition:0.2s}
+.liste-btn:hover{border-color:#8c4a27;color:#8c4a27;background:#fdf6f2;padding-left:22px}
+.liste-btn span{font-size:0.85rem;color:#6e6a64;font-style:italic}
+.geri-btn{background:#faf8f5;border:1px solid #e6e0d6;padding:6px 14px;border-radius:6px;font-family:inherit;font-size:0.9rem;color:#8c4a27;cursor:pointer;margin-bottom:18px}
+.geri-btn:hover{background:#fdf6f2}
 input,textarea{width:100%;padding:10px;margin-bottom:12px;border:1px solid #e6e0d6;border-radius:6px;font-family:inherit;box-sizing:border-box}
 button.gonder{background:#8c4a27;color:#fff;border:none;padding:10px 22px;border-radius:6px;cursor:pointer;font-family:inherit}
 #sonuc{margin-top:12px;font-weight:bold;color:#8c4a27}
@@ -67,12 +70,60 @@ footer{text-align:center;padding:25px;color:#6e6a64;font-size:0.9rem}
 <script src="siirler1.js"></script>
 <script src="siirler2.js"></script>
 <script>
-function sekmeAc(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.remove('acik'));document.querySelectorAll('nav button').forEach(b=>b.classList.remove('aktif-sekme'));document.getElementById(id).classList.add('acik');btn.classList.add('aktif-sekme');window.scrollTo(0,0)}
+function listeYap(alanId){
+  var alan=document.getElementById(alanId);
+  var kutular=alan.querySelectorAll('.kutu');
+  if(!kutular.length)return;
+  var listeDiv=document.createElement('div');
+  listeDiv.className='baslik-listesi';
+  kutular.forEach(function(k,i){
+    var baslik=k.querySelector('h3').textContent;
+    var tarih=k.querySelector('small')?k.querySelector('small').textContent:'';
+    var btn=document.createElement('button');
+    btn.className='liste-btn';
+    btn.innerHTML='<strong>'+(i+1)+'. '+baslik+'</strong><span>'+tarih+' →</span>';
+    btn.onclick=function(){
+      listeDiv.style.display='none';
+      k.style.display='block';
+      window.scrollTo(0,0);
+    };
+    listeDiv.appendChild(btn);
+    var geri=document.createElement('button');
+    geri.className='geri-btn';
+    geri.textContent='← Tüm Listeye Dön';
+    geri.onclick=function(){
+      k.style.display='none';
+      listeDiv.style.display='block';
+      window.scrollTo(0,0);
+    };
+    k.insertBefore(geri,k.firstChild);
+    k.style.display='none';
+  });
+  alan.insertBefore(listeDiv,alan.firstChild);
+}
+listeYap('yaziAlani');
+listeYap('siirAlani');
+
+function sekmeAc(id,btn){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('acik'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('aktif-sekme'));
+  document.getElementById(id).classList.add('acik');
+  btn.classList.add('aktif-sekme');
+  var alan=document.getElementById(id);
+  var liste=alan.querySelector('.baslik-listesi');
+  if(liste){
+    liste.style.display='block';
+    alan.querySelectorAll('.kutu').forEach(k=>k.style.display='none');
+  }
+  window.scrollTo(0,0);
+}
 function begen(b){var s=b.querySelector('span');var n=parseInt(s.textContent);if(b.classList.contains('aktif')){b.classList.remove('aktif');s.textContent=n-1}else{b.classList.add('aktif');s.textContent=n+1}}
 document.getElementById('iletisimFormu').addEventListener('submit',function(e){e.preventDefault();var s=document.getElementById('sonuc');s.textContent="Gönderiliyor...";var u=['https:/','api.'+'web3forms'+'.com','submit'].join('/');fetch(u,{method:'POST',body:new FormData(this)}).then(r=>r.json()).then(d=>{if(d.success){s.textContent="Teşekkürler! Mesajınız başarıyla iletildi.";this.reset()}else{s.textContent="Bir hata oluştu, lütfen tekrar deneyin."}}).catch(()=>{s.textContent="Bağlantı hatası oluştu."})});
 </script>
 </body>
 </html>
+
+
 
 
 
