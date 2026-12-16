@@ -62,12 +62,15 @@ footer{text-align:center;padding:25px;color:#6e6a64;font-size:0.9rem}
 </main>
 <footer>© 2026 Hasan Basri Kılıç • hasanbasrikilic.net</footer>
 <script src="icerikler.js"></script>
+<script src="siirler.js"></script>
 <script>
 function begen(b){var s=b.querySelector('span');var n=parseInt(s.textContent);if(b.classList.contains('aktif')){b.classList.remove('aktif');s.textContent=n-1}else{b.classList.add('aktif');s.textContent=n+1}}
 document.getElementById('iletisimFormu').addEventListener('submit',function(e){e.preventDefault();var s=document.getElementById('sonuc');s.textContent="Gönderiliyor...";fetch('https://'+'https://web3forms.com',{method:'POST',body:new FormData(this)}).then(r=>r.json()).then(d=>{if(d.success){s.textContent="Teşekkürler! Mesajınız başarıyla iletildi.";this.reset()}else{s.textContent="Bir hata oluştu, lütfen tekrar deneyin."}}).catch(()=>{s.textContent="Bağlantı hatası oluştu."})});
 </script>
 </body>
 </html>
+
+
 
 
 
