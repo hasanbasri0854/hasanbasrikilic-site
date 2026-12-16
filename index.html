@@ -9,11 +9,13 @@ body{font-family:Georgia,serif;background:#faf8f5;color:#2b2927;margin:0;line-he
 header{background:#fff;border-bottom:1px solid #e6e0d6;padding:35px 20px 20px;text-align:center}
 header h1{margin:0;font-size:2.2rem;color:#1c1a18}
 .sub{color:#6e6a64;font-style:italic;margin:6px 0 18px}
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;border-top:1px solid #e6e0d6;padding-top:15px;max-width:740px;margin:0 auto}
-nav a{text-decoration:none;color:#2b2927;padding:4px 10px;border-radius:4px}
-nav a:hover{background:#faf8f5;color:#8c4a27}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;border-top:1px solid #e6e0d6;padding-top:15px;max-width:740px;margin:0 auto}
+nav button{background:none;border:none;font-family:inherit;font-size:1rem;color:#2b2927;padding:6px 14px;border-radius:6px;cursor:pointer;transition:0.2s}
+nav button:hover{background:#faf8f5;color:#8c4a27}
+nav button.aktif-sekme{background:#8c4a27;color:#fff}
 main{max-width:740px;margin:35px auto;padding:0 18px}
-section{background:#fff;border:1px solid #e6e0d6;border-radius:8px;padding:30px;margin-bottom:30px}
+section{display:none;background:#fff;border:1px solid #e6e0d6;border-radius:8px;padding:30px;margin-bottom:30px}
+section.acik{display:block}
 h2{margin-top:0;color:#8c4a27;border-bottom:1px solid #e6e0d6;padding-bottom:10px}
 h3{color:#1c1a18;margin-bottom:12px;font-size:1.3rem}
 .yazi p{text-indent:1.4em;margin-bottom:15px}
@@ -35,15 +37,15 @@ footer{text-align:center;padding:25px;color:#6e6a64;font-size:0.9rem}
 <h1>Hasan Basri Kılıç</h1>
 <p class="sub">Şiirler, Yazılar ve Kadrajımdan Kareler</p>
 <nav>
-<a href="#hakkimda">Hakkımda</a>
-<a href="#yazilar">Yazılarım</a>
-<a href="#siirler">Şiirlerim</a>
-<a href="#fotograflar">Fotoğraflar</a>
-<a href="#iletisim">Soru &amp; Yorum</a>
+<button class="aktif-sekme" onclick="sekmeAc('hakkimda',this)">Hakkımda</button>
+<button onclick="sekmeAc('yazilar',this)">Yazılarım</button>
+<button onclick="sekmeAc('siirler',this)">Şiirlerim</button>
+<button onclick="sekmeAc('fotograflar',this)">Fotoğraflar</button>
+<button onclick="sekmeAc('iletisim',this)">Soru &amp; Yorum</button>
 </nav>
 </header>
 <main>
-<section id="hakkimda"><h2>Biraz Benden...</h2><div id="bioAlani"></div></section>
+<section id="hakkimda" class="acik"><h2>Biraz Benden...</h2><div id="bioAlani"></div></section>
 <section id="yazilar"><h2>Denemeler &amp; Yazılar</h2><div id="yaziAlani"></div></section>
 <section id="siirler"><h2>Şiirlerim</h2><div id="siirAlani"></div></section>
 <section id="fotograflar"><h2>Kadrajımdan Kareler</h2><p>Fotoğraf galerisi yakında eklenecek.</p></section>
@@ -65,11 +67,14 @@ footer{text-align:center;padding:25px;color:#6e6a64;font-size:0.9rem}
 <script src="siirler1.js"></script>
 <script src="siirler2.js"></script>
 <script>
+function sekmeAc(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.remove('acik'));document.querySelectorAll('nav button').forEach(b=>b.classList.remove('aktif-sekme'));document.getElementById(id).classList.add('acik');btn.classList.add('aktif-sekme');window.scrollTo(0,0)}
 function begen(b){var s=b.querySelector('span');var n=parseInt(s.textContent);if(b.classList.contains('aktif')){b.classList.remove('aktif');s.textContent=n-1}else{b.classList.add('aktif');s.textContent=n+1}}
 document.getElementById('iletisimFormu').addEventListener('submit',function(e){e.preventDefault();var s=document.getElementById('sonuc');s.textContent="Gönderiliyor...";var u=['https:/','api.'+'web3forms'+'.com','submit'].join('/');fetch(u,{method:'POST',body:new FormData(this)}).then(r=>r.json()).then(d=>{if(d.success){s.textContent="Teşekkürler! Mesajınız başarıyla iletildi.";this.reset()}else{s.textContent="Bir hata oluştu, lütfen tekrar deneyin."}}).catch(()=>{s.textContent="Bağlantı hatası oluştu."})});
 </script>
 </body>
 </html>
+
+
 
 
 
