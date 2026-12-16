@@ -366,6 +366,46 @@
   }
 
   document.addEventListener("DOMContentLoaded", function() {
+        const bolumler = document.querySelectorAll("main section");
+    const linkler = document.querySelectorAll("nav a");
+
+    function sekmeAc(id) {
+      bolumler.forEach(s => s.classList.remove("aktif"));
+      linkler.forEach(l => l.classList.remove("aktif-link"));
+      const hedef = document.querySelector(id);
+      const aktifLink = document.querySelector('nav a[href="' + id + '"]');
+      if (hedef) hedef.classList.add("aktif");
+      if (aktifLink) aktifLink.classList.add("aktif-link");
+    }
+
+    linkler.forEach(link => {
+      link.addEventListener("click", function(e) {
+        e.preventDefault();
+        const hedefId = this.getAttribute("href");
+        sekmeAc(hedefId);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    siirleriYukle();
+
+    const fotoAlani = document.getElementById("fotoAlani");
+    if (fotoAlani && typeof yerler !== "undefined" && fotoAlani.innerHTML.trim() === "") {
+      const jpgOlanlar = "1,2,3,4".split(",");
+      let html = "";
+      for (let i = 1; i <= 71; i++) {
+        if (i === 37) continue;
+        const uzanti = jpgOlanlar.includes(String(i)) ? "jpg" : "jpeg";
+        const aciklama = yerler[i] || "";
+        html += '<figure><img src="foto' + i + '.' + uzanti + '" alt="' + aciklama + '" loading="lazy">' + (aciklama ? '<figcaption>' + aciklama + '</figcaption>' : '') + '</figure>';
+      }
+      fotoAlani.innerHTML = html;
+    }
+  });
+</script>
+</body>
+</html>
+
 
      
   
