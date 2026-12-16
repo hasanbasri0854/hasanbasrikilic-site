@@ -7,6 +7,8 @@
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
+  section { display: none; }
+    section.aktif { display: block; }
   <style>
     body {
       background: #F9F7F2;
@@ -168,6 +170,32 @@
       font-size: 0.85rem;
     }
     @media (max-width: 600px) {
+      <script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const bolumler = document.querySelectorAll("main section");
+    const linkler = document.querySelectorAll("nav a");
+
+    function sekmeAc(id) {
+      bolumler.forEach(s => s.classList.remove("aktif"));
+      const hedef = document.querySelector(id);
+      if (hedef) hedef.classList.add("aktif");
+    }
+
+    // Sayfa ilk açıldığında sadece Hakkımda bölümünü göster
+    sekmeAc("#hakkimda");
+
+    // Menüdeki linklere tıklandığında ilgili bölümü aç
+    linkler.forEach(link => {
+      link.addEventListener("click", function(e) {
+        e.preventDefault();
+        const hedefId = this.getAttribute("href");
+        sekmeAc(hedefId);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+  });
+</script>
+
       body { padding: 1rem; }
       h1 { font-size: 2.2rem; }
       nav a { display: inline-block; margin: 0.3rem 0.6rem; }
