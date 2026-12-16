@@ -1,34 +1,411 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hasan Basri Kılıç | Şiir, Yazı ve Fotoğraf</title>
-<style>
-body{font-family:Georgia,serif;background:#faf8f5;color:#2b2927;margin:0;line-height:1.85}header{background:#fff;border-bottom:1px solid #e6e0d6;padding:30px 20px 18px;text-align:center}h1{margin:0;font-size:2.1rem;color:#1c1a18}.sub{color:#6e6a64;font-style:italic;margin:6px 0 16px}nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;border-top:1px solid #e6e0d6;padding-top:14px;max-width:740px;margin:0 auto}nav button{background:none;border:none;font-family:inherit;font-size:1rem;color:#2b2927;padding:6px 14px;border-radius:6px;cursor:pointer}nav button.aktif{background:#8c4a27;color:#fff}main{max-width:740px;margin:30px auto;padding:0 18px}section{display:none;background:#fff;border:1px solid #e6e0d6;border-radius:8px;padding:28px;margin-bottom:28px}section.acik{display:block}h2{margin-top:0;color:#8c4a27;border-bottom:1px solid #e6e0d6;padding-bottom:10px}.kapak{width:100%;max-height:380px;object-fit:cover;border-radius:8px;margin-bottom:18px;border:1px solid #e6e0d6}.yazi p{text-indent:1.4em;margin-bottom:15px}.imza{text-align:right;font-style:italic;font-weight:bold;margin-top:20px}.siir{white-space:pre-line;font-style:italic;padding-left:15px;border-left:3px solid #8c4a27}.begeni{margin-top:20px;padding-top:12px;border-top:1px dashed #e6e0d6;display:flex;justify-content:space-between;align-items:center}button.kalp{background:#faf8f5;border:1px solid #e6e0d6;padding:6px 14px;border-radius:20px;cursor:pointer;font-family:inherit}button.kalp.aktif{border-color:#8c4a27;color:#8c4a27;background:#fdf6f2}.liste-btn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:#faf8f5;border:1px solid #e6e0d6;padding:13px 16px;margin-bottom:10px;border-radius:6px;font-family:inherit;font-size:1.05rem;color:#1c1a18;cursor:pointer}.geri-btn{background:#faf8f5;border:1px solid #e6e0d6;padding:6px 14px;border-radius:6px;font-family:inherit;font-size:0.9rem;color:#8c4a27;cursor:pointer;margin-bottom:18px}input,textarea{width:100%;padding:10px;margin-bottom:12px;border:1px solid #e6e0d6;border-radius:6px;font-family:inherit;box-sizing:border-box}button.gonder{background:#8c4a27;color:#fff;border:none;padding:10px 22px;border-radius:6px;cursor:pointer;font-family:inherit}#sonuc{margin-top:12px;font-weight:bold;color:#8c4a27}footer{text-align:center;padding:25px;color:#6e6a64;font-size:0.9rem}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hasan Basri Kılıç | Şiir, Yazı ve Fotoğraf</title>
+  
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-paper: #F9F7F2;
+      --bg-card: #F2EFE9;
+      --text-ink: #1C1B18;
+      --text-muted: #5C5952;
+      --accent-borcka: #2C4A3E;
+      --border-line: #DCD7CD;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: 'Lora', Georgia, serif;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.5rem 2rem 2rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .issue-meta {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-borcka);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+
+    .subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-line);
+    }
+
+    nav a {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      color: var(--text-ink);
+      position: relative;
+      padding-bottom: 4px;
+      transition: color 0.3s ease;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--accent-borcka);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent-borcka);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 5rem 0;
+      border-bottom: 1px solid var(--border-line);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-tag {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-borcka);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 600;
+      margin-bottom: 2rem;
+    }
+
+    .editorial-intro {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .intro-text p {
+      font-size: 1.12rem;
+      color: var(--text-ink);
+      margin-bottom: 1.25rem;
+    }
+
+    .intro-text p:first-of-type::first-letter {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.8rem;
+      float: left;
+      line-height: 0.85;
+      padding-right: 0.75rem;
+      padding-top: 0.2rem;
+      color: var(--accent-borcka);
+    }
+
+    .intro-image figure {
+      background: var(--bg-card);
+      padding: 1rem;
+      border: 1px solid var(--border-line);
+    }
+
+    .intro-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: contrast(1.03);
+    }
+
+    .intro-image figcaption {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+      text-align: right;
+    }
+
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .article-card {
+      background: var(--bg-card);
+      padding: 2.25rem;
+      border: 1px solid var(--border-line);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .article-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(28, 27, 24, 0.05);
+    }
+
+    .article-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .article-card p {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+    }
+
+    .poem-card {
+      border-left: 3px solid var(--accent-borcka);
+      padding-left: 1.75rem;
+      font-style: italic;
+    }
+
+    .poem-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-style: normal;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .poem-lines {
+      white-space: pre-line;
+      color: var(--text-ink);
+      font-size: 1.05rem;
+    }
+
+    .gallery-showcase {
+      background: var(--bg-card);
+      padding: 2rem;
+      border: 1px solid var(--border-line);
+    }
+
+    .gallery-showcase img {
+      width: 100%;
+      max-height: 620px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-line);
+    }
+
+    .gallery-caption em {
+      font-size: 1.1rem;
+      color: var(--text-ink);
+    }
+
+    .gallery-caption span {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-borcka);
+    }
+
+    .contact-wrapper {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border-line);
+      padding: 0.75rem 0;
+      font-family: 'Lora', serif;
+      font-size: 1rem;
+      color: var(--text-ink);
+      transition: border-color 0.3s ease;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-bottom-color: var(--accent-borcka);
+    }
+
+    button {
+      background-color: var(--accent-borcka);
+      color: #F9F7F2;
+      border: none;
+      padding: 1rem 2.25rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #1F352C;
+    }
+
+    footer {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 768px) {
+      .editorial-intro {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      nav {
+        gap: 1.2rem;
+      }
+      section {
+        padding: 3.5rem 0;
+      }
+    }
+  </style>
 </head>
 <body>
-<header><h1>Hasan Basri Kılıç</h1><p class="sub">Şiirler, Yazılar ve Kadrajımdan Kareler</p><nav><button class="aktif" onclick="ac('hakkimda',this)">Hakkımda</button><button onclick="ac('yazilar',this)">Yazılarım</button><button onclick="ac('siirler',this)">Şiirlerim</button><button onclick="ac('fotograflar',this)">Fotoğraflar</button><button onclick="ac('iletisim',this)">Soru &amp; Yorum</button></nav></header>
-<main>
-<section id="hakkimda" class="acik"><h2>Biraz Benden...</h2><img src="kapak.png.jpeg" class="kapak" alt="Artvin Borçka"><div id="bioAlani"></div></section>
-<section id="yazilar"><h2>Denemeler &amp; Yazılar</h2><div id="yaziAlani"></div></section>
-<section id="siirler"><h2>Şiirlerim</h2><div id="siirAlani"></div></section>
-<section id="fotograflar"><h2>Kadrajımdan Kareler</h2><img src="kapak.png.jpeg" class="kapak" alt="Artvin Borçka"><p style="text-align:center;margin-bottom:25px"><i>Memleketim Artvin Borçka’nın yeşilinden...</i></p><div id="galeriAlani"></div></section>
-<section id="iletisim"><h2>Bana Yazın / Soru Sorun</h2><form id="f"><input type="hidden" name="access_key" value="b4d8d034-647c-4293-aeb6-d33ed5a02543"><input type="text" name="name" placeholder="Adınız Soyadınız" required><input type="email" name="email" placeholder="E-posta Adresiniz" required><textarea name="message" rows="4" placeholder="Yorumunuz veya sorunuz..." required></textarea><button class="gonder" type="submit">Mesajı Gönder</button><div id="sonuc"></div></form></section>
-</main>
-<footer>© 2026 Hasan Basri Kılıç • hasanbasrikilic.net</footer>
-<script src="icerikler.js"></script><script src="siirler1.js"></script><script src="siirler2.js"></script><script src="fotograflar.js"></script>
-<script>
-function liste(id){var a=document.getElementById(id);if(!a)return;var k=a.querySelectorAll('.kutu');if(!k.length)return;var l=document.createElement('div');l.className='bl';k.forEach(function(x,i){var b=document.createElement('button');b.className='liste-btn';b.innerHTML='<b>'+(i+1)+'. '+x.querySelector('h3').textContent+'</b><span>Oku →</span>';b.onclick=function(){l.style.display='none';x.style.display='block'};l.appendChild(b);var g=document.createElement('button');g.className='geri-btn';g.textContent='← Listeye Dön';g.onclick=function(){x.style.display='none';l.style.display='block'};x.insertBefore(g,x.firstChild);x.style.display='none'});a.insertBefore(l,a.firstChild)}
-liste('yaziAlani');liste('siirAlani');
-function ac(id,b){document.querySelectorAll('section').forEach(s=>s.classList.remove('acik'));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('aktif'));var a=document.getElementById(id);a.classList.add('acik');b.classList.add('aktif');var l=a.querySelector('.bl');if(l){l.style.display='block';a.querySelectorAll('.kutu').forEach(k=>k.style.display='none')}}
-function begen(b){var s=b.querySelector('span'),n=parseInt(s.textContent);b.classList.toggle('aktif');s.textContent=b.classList.contains('aktif')?n+1:n-1}
-document.getElementById('f').onsubmit=function(e){e.preventDefault();var s=document.getElementById('sonuc');s.textContent="Gönderiliyor...";fetch('https://'+'api.'+'web3forms'+'.com/submit',{method:'POST',body:new FormData(this)}).then(r=>r.json()).then(d=>{s.textContent=d.success?"Teşekkürler! Mesajınız iletildi.":"Hata oluştu.";if(d.success)this.reset()})};
-</script>
-</body>
-</html>
+
+  <header>
+    <span class="issue-meta">Kişisel Edebiyat &amp; Görsel Seçki • 2026</span>
+    <h1>Hasan Basri Kılıç</h1>
+    <p class="subtitle">Şiirler, Yazılar ve Kadrajımdan Kareler</p>
+
+    <nav>
+      <a href="#hakkimda">Hakkımda</a>
+      <a href="#yazilarim">Yazılarım</a>
+      <a href="#siirlerim">Şiirlerim</a>
+      <a href="#fotograflar">Fotoğraflar</a>
+      <a href="#iletisim">Soru &amp; Yorum</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hakkimda">
+      <div class="editorial-intro">
+        <div class="intro-text">
+          <span class="section-tag">01 / Portre</span>
+          <h2>Biraz Benden...</h2>
+          <p>Kelimelerin izinde, doğanın sessizliğinde ve ışığın gölgeyle buluştuğu anlarda anlam arayan bir yolculuk... Bu sayfa; zihnimden süzülen denemelerin, kalemimden dökülen dizelerin ve objektifime yansıyan karelerin buluşma noktasıdır.</p>
+          <p>Memleketim Artvin Borçka'nın derin yeşilinden ilham alan bir bakışla; hem hayatın içindeki dinginliği hem de insan ruhunun ince kıvrımlarını kayıt altına alıyorum.</p>
+        </div>
+        <div class="intro-image">
+          <figure>
+            <img src="https://hasanbasrikilic.net" alt="Artvin Borçka">
+            <figcaption>Artvin Borçka — Arşiv Seçkisi</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="yazilarim">
+      <span class="section-tag">02 / Düşünce &amp; Anlatı</span>
+      <h2>Denemeler &amp; Yazılar</h2>
+      <div class="editorial-grid">
+        <article class="article-card">
+          <h3>Zamanın Kıyısında Beklemek</h3>
+          <p>Modern dünyanın hızına inat, bir ağacın gölgesinde durup gökyüzünü izlemenin unutulmuş bilgeliği üzerine kısa bir deneme...</p>
+        </article>
+        <article class="article-card">
+          <h3>Sözcüklerin Hafızası</h3>
+          <p>Yazı, sadece bir iletişim aracı değil; insanın kendi iç sesini duyabildiği en sakin sığınaktır. Yeni yazılar çok yakında burada yer alacak.</p>
+        </article>
+      </div>
+    </section>
+
+
+
+
 
 
 
