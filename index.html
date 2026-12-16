@@ -1,66 +1,246 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hasan Basri Kılıç | Şiir, Yazı ve Fotoğraf</title>
-<link href="https://googleapis.com" rel="stylesheet">
-<style>
-body{background:#F9F7F2;color:#1C1B18;font-family:'Lora',serif;line-height:1.8;max-width:960px;margin:0 auto;padding:2rem}
-header{text-align:center;padding:2rem 0;border-bottom:1px solid #DCD7CD}
-h1{font-family:'Playfair Display',serif;font-size:3rem;margin:0}
-.sub{font-style:italic;color:#5C5952;margin:.5rem 0 1.5rem}
-nav a{margin:0 1rem;text-decoration:none;color:#2C4A3E;font-weight:bold;text-transform:uppercase;font-size:.85rem}
-section{padding:3.5rem 0;border-bottom:1px solid #DCD7CD}
-h2{font-family:'Playfair Display',serif;font-size:2rem;color:#2C4A3E}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
-.card{background:#F2EFE9;padding:1.5rem;border:1px solid #DCD7CD}
-.poem{border-left:3px solid #2C4A3E;padding-left:1.5rem;font-style:italic;white-space:pre-line}
-img{width:100%;max-height:500px;object-fit:cover;border:1px solid #DCD7CD}
-input,textarea{width:100%;padding:.7rem;margin:.5rem 0 1rem;border:1px solid #DCD7CD;background:#fff;font-family:inherit}
-button{background:#2C4A3E;color:#fff;border:none;padding:.9rem 2rem;cursor:pointer}
-footer{text-align:center;padding:2rem 0;color:#5C5952;font-size:.85rem}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasan Basri Kılıç | Şiir, Yazı ve Fotoğraf</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    body {
+      background: #F9F7F2;
+      color: #1C1B18;
+      font-family: 'Lora', serif;
+      line-height: 1.8;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    header {
+      text-align: center;
+      padding: 2rem 0;
+      border-bottom: 1px solid #DCD7CD;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      margin: 0;
+      color: #1C1B18;
+    }
+    .sub {
+      font-style: italic;
+      color: #5C5952;
+      margin: 0.5rem 0 1.5rem;
+    }
+    nav a {
+      margin: 0 1rem;
+      text-decoration: none;
+      color: #2C4A3E;
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    section {
+      padding: 3.5rem 0;
+      border-bottom: 1px solid #DCD7CD;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #2C4A3E;
+      margin-bottom: 1.5rem;
+    }
+    h3 {
+      font-family: 'Playfair Display', serif;
+      color: #2C4A3E;
+      font-size: 1.4rem;
+      margin-top: 0;
+    }
+    .kapak-foto {
+      width: 100%;
+      max-height: 500px;
+      object-fit: cover;
+      border: 1px solid #DCD7CD;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+    .kapak-not {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #5C5952;
+      margin-top: 0;
+      margin-bottom: 2rem;
+    }
+    .kutu {
+      background: #F2EFE9;
+      padding: 2rem;
+      border: 1px solid #DCD7CD;
+      border-radius: 6px;
+      margin-bottom: 2.5rem;
+    }
+    .siir {
+      border-left: 3px solid #2C4A3E;
+      padding-left: 1.5rem;
+      font-style: italic;
+      white-space: pre-line;
+      margin: 1.5rem 0;
+    }
+    .imza {
+      text-align: right;
+      font-style: italic;
+      color: #5C5952;
+      margin-top: 1.5rem;
+    }
+    .begeni {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #DCD7CD;
+      color: #5C5952;
+    }
+    button.kalp {
+      background: transparent;
+      color: #2C4A3E;
+      border: 1px solid #2C4A3E;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    button.kalp:hover, button.kalp.begenildi {
+      background: #2C4A3E;
+      color: #fff;
+    }
+    input, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.8rem;
+      margin: 0.5rem 0 1rem;
+      border: 1px solid #DCD7CD;
+      background: #fff;
+      font-family: inherit;
+      border-radius: 4px;
+    }
+    button[type="submit"] {
+      background: #2C4A3E;
+      color: #fff;
+      border: none;
+      padding: 0.9rem 2rem;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1rem;
+      border-radius: 4px;
+    }
+    button[type="submit"]:hover {
+      background: #1f352c;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      color: #5C5952;
+      font-size: 0.85rem;
+    }
+    @media (max-width: 600px) {
+      body { padding: 1rem; }
+      h1 { font-size: 2.2rem; }
+      nav a { display: inline-block; margin: 0.3rem 0.6rem; }
+      .kutu { padding: 1.2rem; }
+    }
+  </style>
 </head>
 <body>
+
 <header>
-<h1>Hasan Basri Kılıç</h1>
-<p class="sub">Şiirler, Yazılar ve Kadrajımdan Kareler</p>
-<nav><a href="#hakkimda">Hakkımda</a><a href="#yazilarim">Yazılarım</a><a href="#siirlerim">Şiirlerim</a><a href="#fotograflar">Fotoğraflar</a><a href="#iletisim">Soru &amp; Yorum</a></nav>
+  <h1>Hasan Basri Kılıç</h1>
+  <p class="sub">Şiirler, Yazılar ve Kadrajımdan Kareler</p>
+  <nav>
+    <a href="#hakkimda">Hakkımda</a>
+    <a href="#yazilarim">Yazılarım</a>
+    <a href="#siirlerim">Şiirlerim</a>
+    <a href="#fotograflar">Fotoğraflar</a>
+    <a href="#iletisim">Soru &amp; Yorum</a>
+  </nav>
 </header>
+
 <main>
-<section id="hakkimda">
-<h2>Biraz Benden...</h2>
-<p>Kelimelerin izinde ve Artvin Borçka'nın yeşilinden ilham alan bir yolculuk... Zihnimden süzülen denemelerin, dizelerin ve karelerin buluşma noktası.</p>
-</section>
-<section id="yazilarim">
-<h2>Denemeler &amp; Yazılar</h2>
-<div class="grid">
-<div class="card"><h3>Zamanın Kıyısında</h3><p>Modern dünyanın hızına inat, bir ağacın gölgesinde durup gökyüzünü izlemek üzerine...</p></div>
-<div class="card"><h3>Sözcüklerin Hafızası</h3><p>Yazı, insanın kendi iç sesini duyabildiği en sakin sığınaktır.</p></div>
-</div>
-</section>
-<section id="siirlerim">
-<h2>Şiirlerim</h2>
-<div class="grid">
-<div class="poem"><h3>Sis ve Yeşil</h3>Dağların omzuna yaslanır sabah,
-Bir çiy tanesinde saklıdır ömür.</div>
-<div class="poem"><h3>Kıyıya Vuran İz</h3>Akşam iner ince bir sızı gibi,
-Kelimeler susar, bakışlar kalır.</div>
-</div>
-</section>
-<section id="fotograflar">
-<h2>Kadrajımdan Kareler</h2>
-<img src="https://hasanbasrikilic.net" alt="Artvin Borçka">/kapak.png.jpeg
-<p><em>Memleketim Artvin Borçka'nın yeşilinden...</em></p>
-</section>
-<section id="iletisim">
-<h2>Bana Yazın / Soru Sorun</h2>
-<form><input type="text" placeholder="Adınız" required><input type="email" placeholder="E-posta" required><textarea rows="4" placeholder="Mesajınız" required></textarea><button type="submit">Mesajı Gönder</button></form>
-</section>
+  <section id="hakkimda">
+    <h2>Biraz Benden...</h2>
+    <img src="kapak.png.jpeg" alt="Artvin Borçka" class="kapak-foto">
+    <p class="kapak-not"><em>Memleketim Artvin Borçka'nın yeşilinden...</em></p>
+    <div id="bioAlani" class="kutu"></div>
+  </section>
+
+  <section id="yazilarim">
+    <h2>Denemeler &amp; Yazılar</h2>
+    <div id="yaziAlani"></div>
+  </section>
+
+  <section id="siirlerim">
+    <h2>Şiirlerim</h2>
+    <div id="siirAlani"></div>
+  </section>
+
+  <section id="fotograflar">
+    <h2>Kadrajımdan Kareler</h2>
+    <div id="galeriAlani"></div>
+  </section>
+
+  <section id="iletisim">
+    <h2>Bana Yazın / Soru Sorun</h2>
+    <form onsubmit="event.preventDefault(); alert('Mesajınız için teşekkürler! İletişim formu şu an yapım aşamasındadır.');">
+      <input type="text" placeholder="Adınız" required>
+      <input type="email" placeholder="E-posta" required>
+      <textarea rows="4" placeholder="Mesajınız" required></textarea>
+      <button type="submit">Mesajı Gönder</button>
+    </form>
+  </section>
 </main>
+
 <footer>© 2026 Hasan Basri Kılıç • hasanbasrikilic.net</footer>
-</body>
-</html>
+
+<script>
+  function begen(btn) {
+    const span = btn.querySelector('span');
+    let sayi = parseInt(span.textContent, 10);
+    if (!btn.classList.contains('begenildi')) {
+      span.textContent = sayi + 1;
+      btn.classList.add('begenildi');
+    } else {
+      span.textContent = sayi - 1;
+      btn.classList.remove('begenildi');
+    }
+  }
+
+  document.getElementById('bioAlani').innerHTML = `
+    <div class="yazi">
+      <p>74 yılının çiçekli böcekli bahar ayında, Mayıs’ın orta yerinde, aynı zamanda nenem olan ebem Asiye’nin şaplağıyla kendi isteğim dışında merhaba dedim dünyaya... :)</p>
+      <p>Çocukluğum, betondan uzak kimi zaman ahırdaki süt deposu KARAKIZ’la kimi zaman ikiz köpeklerimiz Türkeş ve Evren’le oynayarak geçti. Sizlerin yıllar sonra Canan Karatay’dan dinlediğiniz doğal beslenmeye ben, elimde sobada pişen sıcak ekmeğe Karakız’ın sütünden sapsarı yağ üreten nenemin emeğini sürerek 5 yaşında başladım.</p>
+      <p>Temel Dedemden Asiye Nenemden başlayıp kardeşlerime dek toplamda 10-15 kişilik bir ev ortamında hiç yalnızlık çekmeden geçirdim günlerimi; zaten o yıllarda henüz depresyon icat edilmemiş, trip TDK’ya girmemişti.</p>
+      <p>Bunca güzel ayrıntının yanında, erken büyümemize sebep tuhaf ve baskı dolu günlere de şahitlik yaptım. Her gece bir köy evinin etrafını saran jandarmalar, Tolstoy kim diye soran geri zekâlı bir karakol komutanı, fındık bahçemize gömdüğümüz binlerce kitap dolu teneke kutu ve 9 günlük işkence zulmünden dönüşünde tanıyamadığım bir baba gerçeği...! Yani bu ülkede faşizm hiç sönmeyen bir ateş gibi, sırası gelen illa tadıyor ucundan, tıpkı benim çocukluğumdaki gibi.</p>
+      <p>Amcamın çeke çeke uzattığı kulağımın acısını dindirmek için 6 yaşında gazete köşesi okuyacak kıvama gelmiştim. O zamandan kalma okumak, yazmak, karalamak aşkım. Anladım ki birilerine anlatamayacak buhranlarınız, aşklarınız, sevdalarınız, tutkularınız varsa bunu bertaraf etmenin tek yolu yazmak; kelimelere hapsedip, gün yüzü görmeyen yatak altı defterlere tıkmak gerek...</p>
+      <p>Herkesin dilinde pelesenk olmuş bir laf vardır ya “eskiden çok güzeldi her şey” diye başlayan; işte ben o “eski”nin içinden gelenlerdenim. Dedemin radyosunda konuşan herifi bulmak için o mıknatıslı kısmı darmadağın edişimden tutun da lamba ışığında fındık seçmeye, soba başında uyumaya, tarlaya koşan öküze acımaktan, elleriyle çay toplayan büyüklerime, sepetle ineğine yaprak taşıyan nenemden, çay bahçesinin başında aniden beliren ayı yavrusuna, amcamın oltasında çırpınan kırmızı benekli alabalıktan, çay alım yerinde her akşam kan ter top oynayıp gece karanlığında korkarak eve dönüşüme, Hopa’da limana yanaşan her gemiyi babamın sanmamdan, amcamın Kıbrıs’tan getirdiği pilli arabama, nenemin kendir tohumu urganından salıncak kurmaktan, köye dikilen ilk elektrik direklerine şahitlik etmeye kadar o “eski”nin ta kendisiyim.</p>
+      <p>Gerisi bildiğiniz gibi okul, okul, okul ve sınavlar ve ver elini gurbetin şafağı; bir tarafta Ahmet Kaya, bir tarafta yeni yetme Kazım Koyuncu ve arada bir aşkımıza maya çalan İbrahim Tatlıses’in “Sarhoş”u... Ve hızla çöken bir sistemi, dize düşen bir devleti ve onun bitmez tükenmez rantını kovalayan siyasileri gözlemlemek...</p>
+      <p>Şimdilik bu kadarını bilin ki; hiçbir anımda pişmanlık yok, zira çok güzel insanlarla kesişti yollarım. Artvin Borçka Çaylı köyünden bugüne Sapanca’ya dek…</p>
+      <div class="imza">Sevgilerimle...<br>Hasan Basri KILIÇ</div>
+    </div>
+    <div class="begeni">
+      <button class="kalp" onclick="begen(this)">♥ Yazıyı Beğen (<span>1</span>)</button>
+      <small>Artvin Borçka — Sapanca</small>
+    </div>`;
+
+  document.getElementById('yaziAlani').innerHTML = `
+    <div class="kutu yazi">
+      <h3>Sevgiye Dair</h3>
+      <p>Sevgi nedir diye kocaman bir soru sorsak eminim sayfalarca cevap alırız karşımızdakilerden. Sahiden nedir sevgi? Nerede bulunur, nerede saklanır, onu elde etmek nasıl bir şeydir ve bu çözümü zor bulmacanın sayfalarında neler gizlidir?</p>
 
 
 
