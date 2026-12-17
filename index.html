@@ -4,14 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hasan Basri Kılıç | Şiir, Yazı ve Fotoğraf</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     body {
       background: #F9F7F2;
       color: #1C1B18;
-      font-family: 'Lora', serif;
+      font-family: Georgia, 'Times New Roman', serif;
       line-height: 1.8;
       max-width: 960px;
       margin: 0 auto;
@@ -23,7 +20,7 @@
       border-bottom: 1px solid #DCD7CD;
     }
     h1 {
-      font-family: 'Playfair Display', serif;
+      font-family: Georgia, 'Times New Roman', serif;
       font-size: 3rem;
       margin: 0;
       color: #1C1B18;
@@ -57,13 +54,13 @@
       display: block;
     }
     h2 {
-      font-family: 'Playfair Display', serif;
+      font-family: Georgia, 'Times New Roman', serif;
       font-size: 2rem;
       color: #2C4A3E;
       margin-bottom: 1.5rem;
     }
     h3 {
-      font-family: 'Playfair Display', serif;
+      font-family: Georgia, 'Times New Roman', serif;
       color: #2C4A3E;
       font-size: 1.5rem;
       margin-top: 0;
@@ -120,7 +117,7 @@
       background: none;
       border: none;
       text-align: left;
-      font-family: 'Playfair Display', serif;
+      font-family: Georgia, 'Times New Roman', serif;
       font-size: 1.35rem;
       color: #2C4A3E;
       font-weight: bold;
@@ -280,10 +277,10 @@
     <div class="kutu" style="margin-top: 2.5rem;">
       <h3>İNDİA — Bir Hindistan Hikayesi</h3>
       <div class="video-cerceve">
-        <iframe src="https://youtube.com" title="İNDİA - Bir Hindistan Hikayesi" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/DH5ZA3RFwc0" title="İNDİA - Bir Hindistan Hikayesi" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
       <div style="text-align: center; margin-top: 1.2rem;">
-        <a href="https://youtube.com" target="_blank" rel="noopener" class="sosyal-btn">▶ YouTube Kanalıma Göz At</a>
+        <a href="https://www.youtube.com/@hasanbasriklc5534" target="_blank" rel="noopener" class="sosyal-btn">▶ YouTube Kanalıma Göz At</a>
       </div>
     </div>
   </section>
@@ -310,7 +307,7 @@
   <section id="iletisim">
     <h2>Soru, Görüş &amp; Yorumlarınız</h2>
     <div class="kutu">
-      <form action="https://formsubmit.co" method="POST">
+      <form action="https://formsubmit.co/hasanbasri0854@gmail.com" method="POST">
         <label>Adınız Soyadınız</label>
         <input type="text" name="name" required placeholder="Adınızı yazın...">
         <label>E-posta Adresiniz</label>
@@ -324,14 +321,14 @@
     <div class="kutu" style="text-align: center;">
       <h3>Sosyal Medya Hesaplarım</h3>
       <p style="color: #5C5952; margin-bottom: 1.2rem;">Videolarımı ve paylaşımlarımı YouTube kanalımdan da takip edebilirsiniz.</p>
-      <a href="https://youtube.com" target="_blank" rel="noopener" class="sosyal-btn">▶ YouTube: @hasanbasriklc5534</a>
+      <a href="https://www.youtube.com/@hasanbasriklc5534" target="_blank" rel="noopener" class="sosyal-btn">▶ YouTube: @hasanbasriklc5534</a>
     </div>
   </section>
 </main>
 
 <footer>
   <div style="margin-bottom: 1rem;">
-    <a href="https://youtube.com" target="_blank" rel="noopener" style="color: #2C4A3E; font-weight: bold; text-decoration: none;">▶ YouTube Kanalım (@hasanbasriklc5534)</a>
+    <a href="https://www.youtube.com/@hasanbasriklc5534" target="_blank" rel="noopener" style="color: #2C4A3E; font-weight: bold; text-decoration: none;">▶ YouTube Kanalım (@hasanbasriklc5534)</a>
   </div>
   © 2026 Hasan Basri Kılıç • hasanbasrikilic.net
 </footer>
@@ -366,7 +363,7 @@
 
   function yazilariKutula() {
     const yaziAlani = document.getElementById("yaziAlani");
-    if (!yaziAlani) return;
+    if (!yaziAlani || yaziAlani.dataset.kutulandi === "1") return;
     const kutular = yaziAlani.querySelectorAll(".kutu");
     if (kutular.length === 0) return;
 
@@ -382,7 +379,7 @@
         <div class="akordeon-kutu">
           <button class="akordeon-btn" onclick="kutuAcKapa('yazi-icerik-${idx}', this)">
             <span>${baslik}</span>
-            <span style="font-size: 0.9rem; font-family: 'Lora', serif; font-weight: normal;">Oku ▾</span>
+            <span style="font-size: 0.9rem; font-weight: normal;">Oku ▾</span>
           </button>
           <div id="yazi-icerik-${idx}" class="akordeon-icerik">
             ${klon.innerHTML}
@@ -391,11 +388,12 @@
       `;
     });
     yaziAlani.innerHTML = yeniHtml;
+    yaziAlani.dataset.kutulandi = "1";
   }
 
   async function siirleriYukle() {
-    const dosyalar = new Array("siirler.js", "siirler1.js", "siirler2.js");
-    let tumSiirler = new Array();
+    const dosyalar = ["siirler.js", "siirler1.js", "siirler2.js"];
+    let tumSiirler = [];
 
     for (const dosya of dosyalar) {
       try {
@@ -416,7 +414,7 @@
       }
     }
 
-    const benzersiz = new Array();
+    const benzersiz = [];
     const gorulenler = new Set();
     for (const s of tumSiirler) {
       const anahtar = (s.baslik || "").trim();
@@ -432,7 +430,7 @@
         <div class="akordeon-kutu">
           <button class="akordeon-btn" onclick="kutuAcKapa('siir-icerik-${idx}', this)">
             <span>${s.baslik || "İsimsiz Şiir"}</span>
-            <span style="font-size: 0.9rem; font-family: 'Lora', serif; font-weight: normal;">Oku ▾</span>
+            <span style="font-size: 0.9rem; font-weight: normal;">Oku ▾</span>
           </button>
           <div id="siir-icerik-${idx}" class="akordeon-icerik">
             <div class="siir">${s.metin || ""}</div>
@@ -447,7 +445,7 @@
     }
   }
 
-  document.addEventListener("DOMContentLoaded", function() {
+  function baslat() {
     const bolumler = document.querySelectorAll("main section");
     const linkler = document.querySelectorAll("nav a");
 
@@ -465,16 +463,18 @@
         e.preventDefault();
         const hedefId = this.getAttribute("href");
         sekmeAc(hedefId);
+        if (hedefId === "#yazilarim") yazilariKutula();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
 
     yazilariKutula();
+    setTimeout(yazilariKutula, 300);
     siirleriYukle();
 
     const fotoAlani = document.getElementById("fotoAlani");
     if (fotoAlani && typeof yerler !== "undefined" && fotoAlani.innerHTML.trim() === "") {
-      const jpgOlanlar = "1,2,3,4".split(",");
+      const jpgOlanlar = ["1", "2", "3", "4"];
       let html = "";
       for (let i = 1; i <= 71; i++) {
         if (i === 37) continue;
@@ -484,12 +484,33 @@
       }
       fotoAlani.innerHTML = html;
     }
-  });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", baslat);
+  } else {
+    baslat();
+  }
 </script>
 </body>
 </html>
 
 
+   
+ 
+      
+
+    
+      
+ 
+   
+ 
+     
+   
+   
+             
+     
+        
      
      
 
