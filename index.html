@@ -45,6 +45,33 @@
       text-decoration: underline;
       color: #162620;
     }
+    .muzik-cubugu {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 1.2rem;
+      padding: 0.5rem 1.2rem;
+      background: #F2EFE9;
+      border: 1px solid #DCD7CD;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      color: #2C4A3E;
+    }
+    .muzik-btn {
+      background: #2C4A3E;
+      color: #fff;
+      border: none;
+      padding: 0.35rem 0.9rem;
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .muzik-btn:hover {
+      background: #1f352c;
+    }
     section {
       display: none;
       padding: 3rem 0;
@@ -263,6 +290,12 @@
     <a href="#fotograflar">Fotoğraflar</a>
     <a href="#iletisim">Soru &amp; Yorum</a>
   </nav>
+  <div class="muzik-cubugu">
+    <span>♪ Kazım Koyuncu &amp; Umay Umay — <em>Kalbim Acıdı</em></span>
+    <button id="muzikBtn" class="muzik-btn" onclick="muzikAcKapa()">▶ Dinle</button>
+  </div>
+  <!-- Arka Plan Müzik Oynatıcısı (Gizli) -->
+  <div id="ytMuzikKapsayici" style="width:1px; height:1px; overflow:hidden; position:fixed; bottom:0; right:0; opacity:0.01; pointer-events:none;"></div>
 </header>
 
 <main>
@@ -337,6 +370,21 @@
 <script src="fotograflar.js"></script>
 
 <script>
+  let muzikCaliyor = false;
+  function muzikAcKapa() {
+    const kapsayici = document.getElementById("ytMuzikKapsayici");
+    const btn = document.getElementById("muzikBtn");
+    if (!muzikCaliyor) {
+      kapsayici.innerHTML = '<iframe width="200" height="200" src="https://www.youtube.com/embed/MHXiy9ZcAkA?autoplay=1&loop=1&playlist=MHXiy9ZcAkA" allow="autoplay; encrypted-media"></iframe>';
+      btn.textContent = "❚❚ Durdur";
+      muzikCaliyor = true;
+    } else {
+      kapsayici.innerHTML = "";
+      btn.textContent = "▶ Dinle";
+      muzikCaliyor = false;
+    }
+  }
+
   function begen(btn) {
     const span = btn.querySelector("span");
     let sayi = parseInt(span.textContent) || 1;
@@ -495,22 +543,7 @@
 </body>
 </html>
 
-
    
- 
-      
-
-    
-      
- 
-   
- 
-     
-   
-   
-             
-     
-        
      
      
 
