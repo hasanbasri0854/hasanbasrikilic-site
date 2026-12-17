@@ -266,7 +266,6 @@
       font-style: italic;
       margin-top: 10px;
     }
-    /* LIGHTBOX (TAM EKRAN FOTOĞRAF BÜYÜTME) */
     .lightbox-overlay {
       display: none;
       position: fixed;
@@ -342,7 +341,6 @@
     }
     .lightbox-onceki { left: 1.2rem; }
     .lightbox-sonraki { right: 1.2rem; }
-    /* PAYLAŞIM BİLDİRİMİ (TOAST) */
     .bildirim-toast {
       position: fixed;
       bottom: 1.5rem;
@@ -541,7 +539,7 @@
     if (!toast) return;
     toast.textContent = mesaj;
     toast.classList.add("goster");
-    setTimeout(() => toast.classList.remove("goster"), 2800);
+    setTimeout(function() { toast.classList.remove("goster"); }, 2800);
   }
 
   function eserPaylas(tur, baslik, kutuId) {
@@ -552,15 +550,13 @@
     if (navigator.share) {
       navigator.share({
         title: paylasimMetni,
-        text: paylasimMetni + "
-Okumak için:",
+        text: paylasimMetni + " - Okumak için:",
         url: paylasimLinki
-      }).catch(() => {});
+      }).catch(function() {});
     } else if (navigator.clipboard) {
-      navigator.clipboard.writeText(paylasimMetni + "
-" + paylasimLinki).then(() => {
+      navigator.clipboard.writeText(paylasimMetni + " - " + paylasimLinki).then(function() {
         bildirimGoster("✓ Bağlantı kopyalandı! WhatsApp veya sosyal medyada yapıştırabilirsiniz.");
-      }).catch(() => {
+      }).catch(function() {
         bildirimGoster("Paylaşım bağlantısı: " + paylasimLinki);
       });
     } else {
@@ -590,11 +586,13 @@ Okumak için:",
       return;
     }
 
-    document.querySelectorAll(".yorum-alani.acik").forEach(el => {
+    document.querySelectorAll(".yorum-alani.acik").forEach(function(el) {
       el.classList.remove("acik");
       el.innerHTML = "";
     });
-    document.querySelectorAll(".yorum-btn.acik-btn").forEach(b => b.classList.remove("acik-btn"));
+    document.querySelectorAll(".yorum-btn.acik-btn").forEach(function(b) {
+      b.classList.remove("acik-btn");
+    });
 
     alan.classList.add("acik");
     btn.classList.add("acik-btn");
@@ -627,7 +625,7 @@ Okumak için:",
     if (kutular.length === 0) return;
 
     let yeniHtml = "";
-    kutular.forEach((kutu, idx) => {
+    kutular.forEach(function(kutu, idx) {
       const baslikEl = kutu.querySelector("h3");
       const baslik = baslikEl ? baslikEl.textContent.trim() : "Deneme Yazısı " + (idx + 1);
       const guvenliBaslik = baslik.replace(/"/g, '&quot;');
@@ -640,28 +638,26 @@ Okumak için:",
       if (begeniDiv) {
         const mevcutBtn = begeniDiv.querySelector("button.kalp");
         const mevcutSmall = begeniDiv.querySelector("small");
-        begeniDiv.innerHTML = `
-          <div class="buton-grubu">
-            ${mevcutBtn ? mevcutBtn.outerHTML : '<button class="kalp" onclick="begen(this)">♥ Yazıyı Beğen (<span>1</span>)</button>'}
-            <button class="yorum-btn" data-eser="Yazı: ${guvenliBaslik}" onclick="yorumAcKapa('yazi-yorum-${idx}', this.dataset.eser, this)">💬 Yorum Yap / Oku</button>
-            <button class="paylas-btn" data-baslik="${guvenliBaslik}" onclick="eserPaylas('Yazı', this.dataset.baslik, '${kutuId}')">↗ Paylaş</button>
-          </div>
-          ${mevcutSmall ? mevcutSmall.outerHTML : '<small>Deneme</small>'}
-        `;
+        begeniDiv.innerHTML =
+          '<div class="buton-grubu">' +
+            (mevcutBtn ? mevcutBtn.outerHTML : '<button class="kalp" onclick="begen(this)">♥ Yazıyı Beğen (<span>1</span>)</button>') +
+            '<button class="yorum-btn" data-eser="Yazı: ' + guvenliBaslik + '" onclick="yorumAcKapa(\'yazi-yorum-' + idx + '\', this.dataset.eser, this)">💬 Yorum Yap / Oku</button>' +
+            '<button class="paylas-btn" data-baslik="' + guvenliBaslik + '" onclick="eserPaylas(\'Yazı\', this.dataset.baslik, \'' + kutuId + '\')">↗ Paylaş</button>' +
+          '</div>' +
+          (mevcutSmall ? mevcutSmall.outerHTML : '<small>Deneme</small>');
       }
 
-      yeniHtml += `
-        <div class="akordeon-kutu">
-          <button id="btn-${kutuId}" class="akordeon-btn" onclick="kutuAcKapa('${kutuId}', this)">
-            <span>${baslik}</span>
-            <span style="font-size: 0.9rem; font-weight: normal;">Oku ▾</span>
-          </button>
-          <div id="${kutuId}" class="akordeon-icerik">
-            ${klon.innerHTML}
-            <div id="yazi-yorum-${idx}" class="yorum-alani"></div>
-          </div>
-        </div>
-      `;
+      yeniHtml +=
+        '<div class="akordeon-kutu">' +
+          '<button id="btn-' + kutuId + '" class="akordeon-btn" onclick="kutuAcKapa(\'' + kutuId + '\', this)">' +
+            '<span>' + baslik + '</span>' +
+            '<span style="font-size: 0.9rem; font-weight: normal;">Oku ▾</span>' +
+          '</button>' +
+          '<div id="' + kutuId + '" class="akordeon-icerik">' +
+            klon.innerHTML +
+            '<div id="yazi-yorum-' + idx + '" class="yorum-alani"></div>' +
+          '</div>' +
+        '</div>';
     });
     yaziAlani.innerHTML = yeniHtml;
     yaziAlani.dataset.kutulandi = "1";
@@ -702,36 +698,35 @@ Okumak için:",
 
     const siirAlani = document.getElementById("siirAlani");
     if (siirAlani && benzersiz.length > 0) {
-      siirAlani.innerHTML = benzersiz.map((s, idx) => {
+      siirAlani.innerHTML = benzersiz.map(function(s, idx) {
         const baslik = (s.baslik || "İsimsiz Şiir").trim();
         const guvenliBaslik = baslik.replace(/"/g, '&quot;');
         const kutuId = "siir-icerik-" + idx;
-        return `
-          <div class="akordeon-kutu">
-            <button id="btn-${kutuId}" class="akordeon-btn" onclick="kutuAcKapa('${kutuId}', this)">
-              <span>${baslik}</span>
-              <span style="font-size: 0.9rem; font-weight: normal;">Oku ▾</span>
-            </button>
-            <div id="${kutuId}" class="akordeon-icerik">
-              <div class="siir">${s.metin || ""}</div>
-              <div class="imza">${s.tarih ? s.tarih + "<br>" : ""}Hasan Basri Kılıç</div>
-              <div class="begeni">
-                <div class="buton-grubu">
-                  <button class="kalp" onclick="begen(this)">♥ Şiiri Beğen (<span>1</span>)</button>
-                  <button class="yorum-btn" data-eser="Şiir: ${guvenliBaslik}" onclick="yorumAcKapa('siir-yorum-${idx}', this.dataset.eser, this)">💬 Yorum Yap / Oku</button>
-                  <button class="paylas-btn" data-baslik="${guvenliBaslik}" onclick="eserPaylas('Şiir', this.dataset.baslik, '${kutuId}')">↗ Paylaş</button>
-                </div>
-                <small>Şiir</small>
-              </div>
-              <div id="siir-yorum-${idx}" class="yorum-alani"></div>
-            </div>
-          </div>
-        `;
+        return (
+          '<div class="akordeon-kutu">' +
+            '<button id="btn-' + kutuId + '" class="akordeon-btn" onclick="kutuAcKapa(\'' + kutuId + '\', this)">' +
+              '<span>' + baslik + '</span>' +
+              '<span style="font-size: 0.9rem; font-weight: normal;">Oku ▾</span>' +
+            '</button>' +
+            '<div id="' + kutuId + '" class="akordeon-icerik">' +
+              '<div class="siir">' + (s.metin || "") + '</div>' +
+              '<div class="imza">' + (s.tarih ? s.tarih + "<br>" : "") + 'Hasan Basri Kılıç</div>' +
+              '<div class="begeni">' +
+                '<div class="buton-grubu">' +
+                  '<button class="kalp" onclick="begen(this)">♥ Şiiri Beğen (<span>1</span>)</button>' +
+                  '<button class="yorum-btn" data-eser="Şiir: ' + guvenliBaslik + '" onclick="yorumAcKapa(\'siir-yorum-' + idx + '\', this.dataset.eser, this)">💬 Yorum Yap / Oku</button>' +
+                  '<button class="paylas-btn" data-baslik="' + guvenliBaslik + '" onclick="eserPaylas(\'Şiir\', this.dataset.baslik, \'' + kutuId + '\')">↗ Paylaş</button>' +
+                '</div>' +
+                '<small>Şiir</small>' +
+              '</div>' +
+              '<div id="siir-yorum-' + idx + '" class="yorum-alani"></div>' +
+            '</div>' +
+          '</div>'
+        );
       }).join("");
     }
   }
 
-  // LIGHTBOX (TAM EKRAN FOTOĞRAF BÜYÜTME) İŞLEVLERİ
   let galeriListesi = [];
   let aktifFotoIndeks = 0;
 
@@ -788,7 +783,7 @@ Okumak için:",
       sekmeAcFn("#siirlerim");
     }
 
-    setTimeout(() => {
+    setTimeout(function() {
       const kutu = document.getElementById(hedefEser);
       const btn = document.getElementById("btn-" + hedefEser);
       if (kutu && btn) {
@@ -805,15 +800,15 @@ Okumak için:",
     const linkler = document.querySelectorAll("nav a");
 
     function sekmeAc(id) {
-      bolumler.forEach(s => s.classList.remove("aktif"));
-      linkler.forEach(l => l.classList.remove("aktif-link"));
+      bolumler.forEach(function(s) { s.classList.remove("aktif"); });
+      linkler.forEach(function(l) { l.classList.remove("aktif-link"); });
       const hedef = document.querySelector(id);
       const aktifLink = document.querySelector('nav a[href="' + id + '"]');
       if (hedef) hedef.classList.add("aktif");
       if (aktifLink) aktifLink.classList.add("aktif-link");
     }
 
-    linkler.forEach(link => {
+    linkler.forEach(function(link) {
       link.addEventListener("click", function(e) {
         e.preventDefault();
         const hedefId = this.getAttribute("href");
@@ -822,11 +817,6 @@ Okumak için:",
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
-
-    yazilariKutula();
-    setTimeout(yazilariKutula, 300);
-    await siirleriYukle();
-    paylasilanEseriAc(sekmeAc);
 
     const fotoAlani = document.getElementById("fotoAlani");
     if (fotoAlani && typeof yerler !== "undefined" && fotoAlani.innerHTML.trim() === "") {
@@ -842,13 +832,20 @@ Okumak için:",
         });
       }
 
-      fotoAlani.innerHTML = galeriListesi.map((foto, idx) => `
-        <figure>
-          <img src="${foto.src}" alt="${foto.aciklama}" loading="lazy" onclick="lightboxAc(${idx})" title="Tam ekran görmek için tıklayın">
-          ${foto.aciklama ? `<figcaption>${foto.aciklama}</figcaption>` : ""}
-        </figure>
-      `).join("");
+      fotoAlani.innerHTML = galeriListesi.map(function(foto, idx) {
+        return (
+          '<figure>' +
+            '<img src="' + foto.src + '" alt="' + foto.aciklama.replace(/"/g, '&quot;') + '" loading="lazy" onclick="lightboxAc(' + idx + ')" title="Tam ekran görmek için tıklayın">' +
+            (foto.aciklama ? '<figcaption>' + foto.aciklama + '</figcaption>' : '') +
+          '</figure>'
+        );
+      }).join("");
     }
+
+    yazilariKutula();
+    setTimeout(yazilariKutula, 300);
+    await siirleriYukle();
+    paylasilanEseriAc(sekmeAc);
   }
 
   if (document.readyState === "loading") {
@@ -860,8 +857,8 @@ Okumak için:",
 </body>
 </html>
 
-    
-
+     
+   
   
    
       
