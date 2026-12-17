@@ -196,7 +196,7 @@
       gap: 0.6rem;
       flex-wrap: wrap;
     }
-    button.kalp, button.yorum-btn {
+    button.kalp, button.yorum-btn, button.paylas-btn {
       background: transparent;
       color: #2C4A3E;
       border: 1px solid #2C4A3E;
@@ -208,7 +208,8 @@
       transition: all 0.2s;
     }
     button.kalp:hover, button.kalp.begenildi,
-    button.yorum-btn:hover, button.yorum-btn.acik-btn {
+    button.yorum-btn:hover, button.yorum-btn.acik-btn,
+    button.paylas-btn:hover {
       background: #2C4A3E;
       color: #fff;
     }
@@ -253,12 +254,114 @@
       object-fit: contain;
       background: #F9F7F2;
       border-radius: 6px;
+      cursor: zoom-in;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    figure img:hover {
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
     }
     figcaption {
       font-size: 0.95rem;
       color: #5C5952;
       font-style: italic;
       margin-top: 10px;
+    }
+    /* LIGHTBOX (TAM EKRAN FOTOĞRAF BÜYÜTME) */
+    .lightbox-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 17, 15, 0.93);
+      z-index: 9999;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      user-select: none;
+    }
+    .lightbox-overlay.acik {
+      display: flex;
+    }
+    .lightbox-img {
+      max-width: 92vw;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+    }
+    .lightbox-aciklama {
+      color: #F9F7F2;
+      font-style: italic;
+      margin-top: 1rem;
+      font-size: 1rem;
+      text-align: center;
+      max-width: 80vw;
+    }
+    .lightbox-sayac {
+      color: #B8B2A6;
+      font-size: 0.85rem;
+      margin-top: 0.3rem;
+    }
+    .lightbox-kapat {
+      position: fixed;
+      top: 1.2rem;
+      right: 1.5rem;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      font-size: 1.5rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-kapat:hover {
+      background: rgba(255,255,255,0.3);
+    }
+    .lightbox-ok {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      font-size: 1.6rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-ok:hover {
+      background: rgba(255,255,255,0.3);
+    }
+    .lightbox-onceki { left: 1.2rem; }
+    .lightbox-sonraki { right: 1.2rem; }
+    /* PAYLAŞIM BİLDİRİMİ (TOAST) */
+    .bildirim-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #2C4A3E;
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 10000;
+      pointer-events: none;
+    }
+    .bildirim-toast.goster {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
     }
     input, textarea {
       width: 100%;
@@ -295,6 +398,9 @@
       nav a { display: inline-block; margin: 0.3rem 0.6rem; }
       .kutu { padding: 1.2rem; }
       .akordeon-btn { font-size: 1.15rem; }
+      .lightbox-ok { width: 40px; height: 40px; font-size: 1.2rem; }
+      .lightbox-onceki { left: 0.5rem; }
+      .lightbox-sonraki { right: 0.5rem; }
     }
   </style>
 </head>
@@ -352,6 +458,7 @@
   <!-- FOTOĞRAFLAR -->
   <section id="fotograflar">
     <h2>Kadrajımdan Kareler</h2>
+    <p style="font-size: 0.9rem; color: #5C5952; font-style: italic; margin-top: -1rem; margin-bottom: 1.5rem;">Tam ekran incelemek için fotoğrafların üzerine tıklayabilirsiniz.</p>
     <div id="fotoAlani"></div>
   </section>
 
@@ -377,6 +484,19 @@
     </div>
   </section>
 </main>
+
+<!-- TAM EKRAN FOTOĞRAF BÜYÜTME PENCERESİ (LIGHTBOX) -->
+<div id="lightboxModal" class="lightbox-overlay" onclick="lightboxDisTiklama(event)">
+  <button class="lightbox-kapat" onclick="lightboxKapat()" title="Kapat (ESC)">✕</button>
+  <button class="lightbox-ok lightbox-onceki" onclick="lightboxGezin(-1)" title="Önceki Fotoğraf">‹</button>
+  <img id="lightboxResim" class="lightbox-img" src="" alt="">
+  <div id="lightboxAciklama" class="lightbox-aciklama"></div>
+  <div id="lightboxSayac" class="lightbox-sayac"></div>
+  <button class="lightbox-ok lightbox-sonraki" onclick="lightboxGezin(1)" title="Sonraki Fotoğraf">›</button>
+</div>
+
+<!-- PAYLAŞIM BİLDİRİMİ -->
+<div id="bildirimToast" class="bildirim-toast">Bağlantı kopyalandı!</div>
 
 <footer>
   <div style="margin-bottom: 1rem;">
@@ -413,6 +533,38 @@
     } else {
       btn.classList.remove("begenildi");
       span.textContent = sayi - 1;
+    }
+  }
+
+  function bildirimGoster(mesaj) {
+    const toast = document.getElementById("bildirimToast");
+    if (!toast) return;
+    toast.textContent = mesaj;
+    toast.classList.add("goster");
+    setTimeout(() => toast.classList.remove("goster"), 2800);
+  }
+
+  function eserPaylas(tur, baslik, kutuId) {
+    const temelUrl = window.location.origin + window.location.pathname;
+    const paylasimLinki = temelUrl + "?eser=" + encodeURIComponent(kutuId);
+    const paylasimMetni = "Hasan Basri Kılıç — " + baslik + " (" + tur + ")";
+
+    if (navigator.share) {
+      navigator.share({
+        title: paylasimMetni,
+        text: paylasimMetni + "
+Okumak için:",
+        url: paylasimLinki
+      }).catch(() => {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(paylasimMetni + "
+" + paylasimLinki).then(() => {
+        bildirimGoster("✓ Bağlantı kopyalandı! WhatsApp veya sosyal medyada yapıştırabilirsiniz.");
+      }).catch(() => {
+        bildirimGoster("Paylaşım bağlantısı: " + paylasimLinki);
+      });
+    } else {
+      bildirimGoster("Paylaşım bağlantısı: " + paylasimLinki);
     }
   }
 
@@ -478,6 +630,8 @@
     kutular.forEach((kutu, idx) => {
       const baslikEl = kutu.querySelector("h3");
       const baslik = baslikEl ? baslikEl.textContent.trim() : "Deneme Yazısı " + (idx + 1);
+      const guvenliBaslik = baslik.replace(/"/g, '&quot;');
+      const kutuId = "yazi-icerik-" + idx;
       const klon = kutu.cloneNode(true);
       const klonBaslik = klon.querySelector("h3");
       if (klonBaslik) klonBaslik.remove();
@@ -489,7 +643,8 @@
         begeniDiv.innerHTML = `
           <div class="buton-grubu">
             ${mevcutBtn ? mevcutBtn.outerHTML : '<button class="kalp" onclick="begen(this)">♥ Yazıyı Beğen (<span>1</span>)</button>'}
-            <button class="yorum-btn" data-eser="Yazı: ${baslik.replace(/"/g, '&quot;')}" onclick="yorumAcKapa('yazi-yorum-${idx}', this.dataset.eser, this)">💬 Yorum Yap / Oku</button>
+            <button class="yorum-btn" data-eser="Yazı: ${guvenliBaslik}" onclick="yorumAcKapa('yazi-yorum-${idx}', this.dataset.eser, this)">💬 Yorum Yap / Oku</button>
+            <button class="paylas-btn" data-baslik="${guvenliBaslik}" onclick="eserPaylas('Yazı', this.dataset.baslik, '${kutuId}')">↗ Paylaş</button>
           </div>
           ${mevcutSmall ? mevcutSmall.outerHTML : '<small>Deneme</small>'}
         `;
@@ -497,11 +652,11 @@
 
       yeniHtml += `
         <div class="akordeon-kutu">
-          <button class="akordeon-btn" onclick="kutuAcKapa('yazi-icerik-${idx}', this)">
+          <button id="btn-${kutuId}" class="akordeon-btn" onclick="kutuAcKapa('${kutuId}', this)">
             <span>${baslik}</span>
             <span style="font-size: 0.9rem; font-weight: normal;">Oku ▾</span>
           </button>
-          <div id="yazi-icerik-${idx}" class="akordeon-icerik">
+          <div id="${kutuId}" class="akordeon-icerik">
             ${klon.innerHTML}
             <div id="yazi-yorum-${idx}" class="yorum-alani"></div>
           </div>
@@ -549,19 +704,22 @@
     if (siirAlani && benzersiz.length > 0) {
       siirAlani.innerHTML = benzersiz.map((s, idx) => {
         const baslik = (s.baslik || "İsimsiz Şiir").trim();
+        const guvenliBaslik = baslik.replace(/"/g, '&quot;');
+        const kutuId = "siir-icerik-" + idx;
         return `
           <div class="akordeon-kutu">
-            <button class="akordeon-btn" onclick="kutuAcKapa('siir-icerik-${idx}', this)">
+            <button id="btn-${kutuId}" class="akordeon-btn" onclick="kutuAcKapa('${kutuId}', this)">
               <span>${baslik}</span>
               <span style="font-size: 0.9rem; font-weight: normal;">Oku ▾</span>
             </button>
-            <div id="siir-icerik-${idx}" class="akordeon-icerik">
+            <div id="${kutuId}" class="akordeon-icerik">
               <div class="siir">${s.metin || ""}</div>
               <div class="imza">${s.tarih ? s.tarih + "<br>" : ""}Hasan Basri Kılıç</div>
               <div class="begeni">
                 <div class="buton-grubu">
                   <button class="kalp" onclick="begen(this)">♥ Şiiri Beğen (<span>1</span>)</button>
-                  <button class="yorum-btn" data-eser="Şiir: ${baslik.replace(/"/g, '&quot;')}" onclick="yorumAcKapa('siir-yorum-${idx}', this.dataset.eser, this)">💬 Yorum Yap / Oku</button>
+                  <button class="yorum-btn" data-eser="Şiir: ${guvenliBaslik}" onclick="yorumAcKapa('siir-yorum-${idx}', this.dataset.eser, this)">💬 Yorum Yap / Oku</button>
+                  <button class="paylas-btn" data-baslik="${guvenliBaslik}" onclick="eserPaylas('Şiir', this.dataset.baslik, '${kutuId}')">↗ Paylaş</button>
                 </div>
                 <small>Şiir</small>
               </div>
@@ -573,7 +731,76 @@
     }
   }
 
-  function baslat() {
+  // LIGHTBOX (TAM EKRAN FOTOĞRAF BÜYÜTME) İŞLEVLERİ
+  let galeriListesi = [];
+  let aktifFotoIndeks = 0;
+
+  function lightboxAc(indeks) {
+    if (galeriListesi.length === 0) return;
+    aktifFotoIndeks = indeks;
+    lightboxGuncelle();
+    document.getElementById("lightboxModal").classList.add("acik");
+    document.body.style.overflow = "hidden";
+  }
+
+  function lightboxKapat() {
+    document.getElementById("lightboxModal").classList.remove("acik");
+    document.body.style.overflow = "";
+  }
+
+  function lightboxDisTiklama(e) {
+    if (e.target.id === "lightboxModal") {
+      lightboxKapat();
+    }
+  }
+
+  function lightboxGezin(yon) {
+    if (galeriListesi.length === 0) return;
+    aktifFotoIndeks = (aktifFotoIndeks + yon + galeriListesi.length) % galeriListesi.length;
+    lightboxGuncelle();
+  }
+
+  function lightboxGuncelle() {
+    const foto = galeriListesi[aktifFotoIndeks];
+    document.getElementById("lightboxResim").src = foto.src;
+    document.getElementById("lightboxResim").alt = foto.aciklama;
+    document.getElementById("lightboxAciklama").textContent = foto.aciklama;
+    document.getElementById("lightboxSayac").textContent = (aktifFotoIndeks + 1) + " / " + galeriListesi.length;
+  }
+
+  document.addEventListener("keydown", function(e) {
+    const modal = document.getElementById("lightboxModal");
+    if (!modal || !modal.classList.contains("acik")) return;
+    if (e.key === "Escape") lightboxKapat();
+    if (e.key === "ArrowLeft") lightboxGezin(-1);
+    if (e.key === "ArrowRight") lightboxGezin(1);
+  });
+
+  function paylasilanEseriAc(sekmeAcFn) {
+    const params = new URLSearchParams(window.location.search);
+    const hedefEser = params.get("eser");
+    if (!hedefEser) return;
+
+    if (hedefEser.startsWith("yazi-icerik-")) {
+      sekmeAcFn("#yazilarim");
+      yazilariKutula();
+    } else if (hedefEser.startsWith("siir-icerik-")) {
+      sekmeAcFn("#siirlerim");
+    }
+
+    setTimeout(() => {
+      const kutu = document.getElementById(hedefEser);
+      const btn = document.getElementById("btn-" + hedefEser);
+      if (kutu && btn) {
+        if (!kutu.classList.contains("acik")) {
+          kutuAcKapa(hedefEser, btn);
+        }
+        btn.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }, 350);
+  }
+
+  async function baslat() {
     const bolumler = document.querySelectorAll("main section");
     const linkler = document.querySelectorAll("nav a");
 
@@ -598,19 +825,29 @@
 
     yazilariKutula();
     setTimeout(yazilariKutula, 300);
-    siirleriYukle();
+    await siirleriYukle();
+    paylasilanEseriAc(sekmeAc);
 
     const fotoAlani = document.getElementById("fotoAlani");
     if (fotoAlani && typeof yerler !== "undefined" && fotoAlani.innerHTML.trim() === "") {
       const jpgOlanlar = ["1", "2", "3", "4"];
-      let html = "";
+      galeriListesi = [];
       for (let i = 1; i <= 71; i++) {
         if (i === 37) continue;
         const uzanti = jpgOlanlar.includes(String(i)) ? "jpg" : "jpeg";
         const aciklama = yerler[i] || "";
-        html += '<figure><img src="foto' + i + '.' + uzanti + '" alt="' + aciklama + '" loading="lazy">' + (aciklama ? '<figcaption>' + aciklama + '</figcaption>' : '') + '</figure>';
+        galeriListesi.push({
+          src: "foto" + i + "." + uzanti,
+          aciklama: aciklama
+        });
       }
-      fotoAlani.innerHTML = html;
+
+      fotoAlani.innerHTML = galeriListesi.map((foto, idx) => `
+        <figure>
+          <img src="${foto.src}" alt="${foto.aciklama}" loading="lazy" onclick="lightboxAc(${idx})" title="Tam ekran görmek için tıklayın">
+          ${foto.aciklama ? `<figcaption>${foto.aciklama}</figcaption>` : ""}
+        </figure>
+      `).join("");
     }
   }
 
@@ -623,15 +860,6 @@
 </body>
 </html>
 
-   
- 
-   
-  
-   
-
-  
- 
-    
     
 
   
