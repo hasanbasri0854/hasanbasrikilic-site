@@ -90,7 +90,24 @@
       border-radius: 6px;
       margin-bottom: 2.5rem;
     }
-    .siir-baslik-kutu {
+    .video-cerceve {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 6px;
+      border: 1px solid #DCD7CD;
+      background: #000;
+    }
+    .video-cerceve iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .akordeon-kutu {
       background: #F2EFE9;
       padding: 1.2rem 1.8rem;
       border: 1px solid #DCD7CD;
@@ -98,7 +115,7 @@
       margin-bottom: 1rem;
       transition: all 0.2s;
     }
-    .siir-baslik-btn {
+    .akordeon-btn {
       width: 100%;
       background: none;
       border: none;
@@ -113,16 +130,16 @@
       align-items: center;
       padding: 0;
     }
-    .siir-baslik-btn:hover {
+    .akordeon-btn:hover {
       color: #162620;
     }
-    .siir-icerik-alani {
+    .akordeon-icerik {
       display: none;
       margin-top: 1.2rem;
       padding-top: 1.2rem;
       border-top: 1px solid #DCD7CD;
     }
-    .siir-icerik-alani.acik {
+    .akordeon-icerik.acik {
       display: block;
     }
     .siir {
@@ -161,6 +178,22 @@
     button.kalp:hover, button.kalp.begenildi {
       background: #2C4A3E;
       color: #fff;
+    }
+    .sosyal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #2C4A3E;
+      color: #fff;
+      text-decoration: none;
+      padding: 0.65rem 1.4rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    .sosyal-btn:hover {
+      background: #1f352c;
     }
     figure {
       margin: 0 0 2.5rem 0;
@@ -217,7 +250,7 @@
       h1 { font-size: 2.2rem; }
       nav a { display: inline-block; margin: 0.3rem 0.6rem; }
       .kutu { padding: 1.2rem; }
-      .siir-baslik-btn { font-size: 1.15rem; }
+      .akordeon-btn { font-size: 1.15rem; }
     }
   </style>
 </head>
@@ -242,6 +275,17 @@
     <img src="kapak.png.jpeg" alt="Artvin Borçka" class="kapak-foto">
     <p class="kapak-not"><em>Memleketim Artvin Borçka'nın yeşilinden...</em></p>
     <div id="bioAlani" class="kutu"></div>
+
+    <!-- YOUTUBE VİDEO BÖLÜMÜ -->
+    <div class="kutu" style="margin-top: 2.5rem;">
+      <h3>İNDİA — Bir Hindistan Hikayesi</h3>
+      <div class="video-cerceve">
+        <iframe src="https://youtube.com" title="İNDİA - Bir Hindistan Hikayesi" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div style="text-align: center; margin-top: 1.2rem;">
+        <a href="https://youtube.com" target="_blank" rel="noopener" class="sosyal-btn">▶ YouTube Kanalıma Göz At</a>
+      </div>
+    </div>
   </section>
 
   <!-- YAZILARIM -->
@@ -262,7 +306,7 @@
     <div id="fotoAlani"></div>
   </section>
 
-  <!-- İLETİŞİM -->
+  <!-- İLETİŞİM & SOSYAL MEDYA -->
   <section id="iletisim">
     <h2>Soru, Görüş &amp; Yorumlarınız</h2>
     <div class="kutu">
@@ -276,10 +320,19 @@
         <button type="submit">Gönder</button>
       </form>
     </div>
+
+    <div class="kutu" style="text-align: center;">
+      <h3>Sosyal Medya Hesaplarım</h3>
+      <p style="color: #5C5952; margin-bottom: 1.2rem;">Videolarımı ve paylaşımlarımı YouTube kanalımdan da takip edebilirsiniz.</p>
+      <a href="https://youtube.com" target="_blank" rel="noopener" class="sosyal-btn">▶ YouTube: @hasanbasriklc5534</a>
+    </div>
   </section>
 </main>
 
 <footer>
+  <div style="margin-bottom: 1rem;">
+    <a href="https://youtube.com" target="_blank" rel="noopener" style="color: #2C4A3E; font-weight: bold; text-decoration: none;">▶ YouTube Kanalım (@hasanbasriklc5534)</a>
+  </div>
   © 2026 Hasan Basri Kılıç • hasanbasrikilic.net
 </footer>
 
@@ -299,8 +352,8 @@
     }
   }
 
-  function siirAcKapa(idx, btn) {
-    const icerik = document.getElementById("siir-icerik-" + idx);
+  function kutuAcKapa(id, btn) {
+    const icerik = document.getElementById(id);
     const okIsareti = btn.querySelector("span:last-child");
     if (icerik.classList.contains("acik")) {
       icerik.classList.remove("acik");
@@ -309,6 +362,35 @@
       icerik.classList.add("acik");
       okIsareti.textContent = "Kapat ▴";
     }
+  }
+
+  function yazilariKutula() {
+    const yaziAlani = document.getElementById("yaziAlani");
+    if (!yaziAlani) return;
+    const kutular = yaziAlani.querySelectorAll(".kutu");
+    if (kutular.length === 0) return;
+
+    let yeniHtml = "";
+    kutular.forEach((kutu, idx) => {
+      const baslikEl = kutu.querySelector("h3");
+      const baslik = baslikEl ? baslikEl.textContent : "Deneme Yazısı";
+      const klon = kutu.cloneNode(true);
+      const klonBaslik = klon.querySelector("h3");
+      if (klonBaslik) klonBaslik.remove();
+
+      yeniHtml += `
+        <div class="akordeon-kutu">
+          <button class="akordeon-btn" onclick="kutuAcKapa('yazi-icerik-${idx}', this)">
+            <span>${baslik}</span>
+            <span style="font-size: 0.9rem; font-family: 'Lora', serif; font-weight: normal;">Oku ▾</span>
+          </button>
+          <div id="yazi-icerik-${idx}" class="akordeon-icerik">
+            ${klon.innerHTML}
+          </div>
+        </div>
+      `;
+    });
+    yaziAlani.innerHTML = yeniHtml;
   }
 
   async function siirleriYukle() {
@@ -347,12 +429,12 @@
     const siirAlani = document.getElementById("siirAlani");
     if (siirAlani && benzersiz.length > 0) {
       siirAlani.innerHTML = benzersiz.map((s, idx) => `
-        <div class="siir-baslik-kutu">
-          <button class="siir-baslik-btn" onclick="siirAcKapa(${idx}, this)">
+        <div class="akordeon-kutu">
+          <button class="akordeon-btn" onclick="kutuAcKapa('siir-icerik-${idx}', this)">
             <span>${s.baslik || "İsimsiz Şiir"}</span>
             <span style="font-size: 0.9rem; font-family: 'Lora', serif; font-weight: normal;">Oku ▾</span>
           </button>
-          <div id="siir-icerik-${idx}" class="siir-icerik-alani">
+          <div id="siir-icerik-${idx}" class="akordeon-icerik">
             <div class="siir">${s.metin || ""}</div>
             <div class="imza">${s.tarih ? s.tarih + "<br>" : ""}Hasan Basri Kılıç</div>
             <div class="begeni">
@@ -366,7 +448,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function() {
-        const bolumler = document.querySelectorAll("main section");
+    const bolumler = document.querySelectorAll("main section");
     const linkler = document.querySelectorAll("nav a");
 
     function sekmeAc(id) {
@@ -387,6 +469,7 @@
       });
     });
 
+    yazilariKutula();
     siirleriYukle();
 
     const fotoAlani = document.getElementById("fotoAlani");
@@ -405,11 +488,6 @@
 </script>
 </body>
 </html>
-
-
-     
-  
-
 
 
      
