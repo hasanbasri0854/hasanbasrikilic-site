@@ -438,7 +438,6 @@
       return;
     }
 
-    // Açık olan diğer yorum kutularını kapat (Giscus aynı anda tek kutuda temiz çalışır)
     document.querySelectorAll(".yorum-alani.acik").forEach(el => {
       el.classList.remove("acik");
       el.innerHTML = "";
@@ -479,7 +478,6 @@
     kutular.forEach((kutu, idx) => {
       const baslikEl = kutu.querySelector("h3");
       const baslik = baslikEl ? baslikEl.textContent.trim() : "Deneme Yazısı " + (idx + 1);
-      const guvenliBaslik = baslik.replace(/'/g, "\'");
       const klon = kutu.cloneNode(true);
       const klonBaslik = klon.querySelector("h3");
       if (klonBaslik) klonBaslik.remove();
@@ -491,7 +489,7 @@
         begeniDiv.innerHTML = `
           <div class="buton-grubu">
             ${mevcutBtn ? mevcutBtn.outerHTML : '<button class="kalp" onclick="begen(this)">♥ Yazıyı Beğen (<span>1</span>)</button>'}
-            <button class="yorum-btn" onclick="yorumAcKapa('yazi-yorum-${idx}', 'Yazı: ${guvenliBaslik}', this)">💬 Yorum Yap / Oku</button>
+            <button class="yorum-btn" data-eser="Yazı: ${baslik.replace(/"/g, '&quot;')}" onclick="yorumAcKapa('yazi-yorum-${idx}', this.dataset.eser, this)">💬 Yorum Yap / Oku</button>
           </div>
           ${mevcutSmall ? mevcutSmall.outerHTML : '<small>Deneme</small>'}
         `;
@@ -539,17 +537,92 @@
 
     const benzersiz = [];
     const gorulenler = new Set();
-    for (const s of 
-   
- 
+    for (const s of tumSiirler) {
+      const anahtar = (s.baslik || "").trim();
+      if (!gorulenler.has(anahtar)) {
+        gorulenler.add(anahtar);
+        benzersiz.push(s);
+      }
+    }
 
-  
-    
+    const siirAlani = document.getElementById("siirAlani");
+    if (siirAlani && benzersiz.length > 0) {
+      siirAlani.innerHTML = benzersiz.map((s, idx) => {
+        const baslik = (s.baslik || "İsimsiz Şiir").trim();
+        return `
+          <div class="akordeon-kutu">
+            <button class="akordeon-btn" onclick="kutuAcKapa('siir-icerik-${idx}', this)">
+              <span>${baslik}</span>
+              <span style="font-size: 0.9rem; font-weight: normal;">Oku ▾</span>
+            </button>
+            <div id="siir-icerik-${idx}" class="akordeon-icerik">
+              <div class="siir">${s.metin || ""}</div>
+              <div class="imza">${s.tarih ? s.tarih + "<br>" : ""}Hasan Basri Kılıç</div>
+              <div class="begeni">
+                <div class="buton-grubu">
+                  <button class="kalp" onclick="begen(this)">♥ Şiiri Beğen (<span>1</span>)</button>
+                  <button class="yorum-btn" data-eser="Şiir: ${baslik.replace(/"/g, '&quot;')}" onclick="yorumAcKapa('siir-yorum-${idx}', this.dataset.eser, this)">💬 Yorum Yap / Oku</button>
+                </div>
+                <small>Şiir</small>
+              </div>
+              <div id="siir-yorum-${idx}" class="yorum-alani"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+  }
 
-    
- 
-   
-   
+  function baslat() {
+    const bolumler = document.querySelectorAll("main section");
+    const linkler = document.querySelectorAll("nav a");
+
+    function sekmeAc(id) {
+      bolumler.forEach(s => s.classList.remove("aktif"));
+      linkler.forEach(l => l.classList.remove("aktif-link"));
+      const hedef = document.querySelector(id);
+      const aktifLink = document.querySelector('nav a[href="' + id + '"]');
+      if (hedef) hedef.classList.add("aktif");
+      if (aktifLink) aktifLink.classList.add("aktif-link");
+    }
+
+    linkler.forEach(link => {
+      link.addEventListener("click", function(e) {
+        e.preventDefault();
+        const hedefId = this.getAttribute("href");
+        sekmeAc(hedefId);
+        if (hedefId === "#yazilarim") yazilariKutula();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    yazilariKutula();
+    setTimeout(yazilariKutula, 300);
+    siirleriYukle();
+
+    const fotoAlani = document.getElementById("fotoAlani");
+    if (fotoAlani && typeof yerler !== "undefined" && fotoAlani.innerHTML.trim() === "") {
+      const jpgOlanlar = ["1", "2", "3", "4"];
+      let html = "";
+      for (let i = 1; i <= 71; i++) {
+        if (i === 37) continue;
+        const uzanti = jpgOlanlar.includes(String(i)) ? "jpg" : "jpeg";
+        const aciklama = yerler[i] || "";
+        html += '<figure><img src="foto' + i + '.' + uzanti + '" alt="' + aciklama + '" loading="lazy">' + (aciklama ? '<figcaption>' + aciklama + '</figcaption>' : '') + '</figure>';
+      }
+      fotoAlani.innerHTML = html;
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", baslat);
+  } else {
+    baslat();
+  }
+</script>
+</body>
+</html>
+
    
  
    
