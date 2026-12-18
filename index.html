@@ -4,11 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hasan Basri Kılıç | Şiir, Yazı ve Fotoğraf</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
   <style>
     body {
       background: #F9F7F2;
       color: #1C1B18;
-      font-family: Georgia, 'Times New Roman', serif;
+      font-family: 'Lora', serif;
       line-height: 1.8;
       max-width: 960px;
       margin: 0 auto;
@@ -20,7 +23,7 @@
       border-bottom: 1px solid #DCD7CD;
     }
     h1 {
-      font-family: Georgia, 'Times New Roman', serif;
+      font-family: 'Playfair Display', serif;
       font-size: 3rem;
       margin: 0;
       color: #1C1B18;
@@ -45,16 +48,16 @@
       text-decoration: underline;
       color: #162620;
     }
-    .muzik-cubugu {
+    .muzik-bar {
+      margin-top: 1.4rem;
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
-      margin-top: 1.2rem;
-      padding: 0.5rem 1.2rem;
+      gap: 0.75rem;
       background: #F2EFE9;
       border: 1px solid #DCD7CD;
+      padding: 0.5rem 1.2rem;
       border-radius: 30px;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       color: #2C4A3E;
     }
     .muzik-btn {
@@ -64,13 +67,12 @@
       padding: 0.35rem 0.9rem;
       border-radius: 20px;
       font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: bold;
+      font-size: 0.85rem;
       cursor: pointer;
       transition: background 0.2s;
     }
     .muzik-btn:hover {
-      background: #1f352c;
+      background: #162620;
     }
     section {
       display: none;
@@ -81,13 +83,24 @@
       display: block;
     }
     h2 {
-      font-family: Georgia, 'Times New Roman', serif;
+      font-family: 'Playfair Display', serif;
       font-size: 2rem;
       color: #2C4A3E;
       margin-bottom: 1.5rem;
     }
+    .baslik-ikonlu {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .baslik-ikonlu img {
+      height: 54px;
+      width: auto;
+      vertical-align: middle;
+    }
     h3 {
-      font-family: Georgia, 'Times New Roman', serif;
+      font-family: 'Playfair Display', serif;
       color: #2C4A3E;
       font-size: 1.5rem;
       margin-top: 0;
@@ -144,7 +157,7 @@
       background: none;
       border: none;
       text-align: left;
-      font-family: Georgia, 'Times New Roman', serif;
+      font-family: 'Playfair Display', serif;
       font-size: 1.35rem;
       color: #2C4A3E;
       font-weight: bold;
@@ -184,15 +197,14 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.8rem;
+      gap: 0.6rem;
       margin-top: 1.5rem;
       padding-top: 1rem;
       border-top: 1px solid #DCD7CD;
       color: #5C5952;
     }
-    .buton-grubu {
+    .aksiyon-grup {
       display: flex;
-      align-items: center;
       gap: 0.6rem;
       flex-wrap: wrap;
     }
@@ -200,7 +212,7 @@
       background: transparent;
       color: #2C4A3E;
       border: 1px solid #2C4A3E;
-      padding: 0.5rem 1rem;
+      padding: 0.45rem 0.95rem;
       border-radius: 4px;
       font-family: inherit;
       font-size: 0.9rem;
@@ -208,15 +220,15 @@
       transition: all 0.2s;
     }
     button.kalp:hover, button.kalp.begenildi,
-    button.yorum-btn:hover, button.yorum-btn.acik-btn,
+    button.yorum-btn:hover, button.yorum-btn.aktif-yorum,
     button.paylas-btn:hover {
       background: #2C4A3E;
       color: #fff;
     }
     .yorum-alani {
       display: none;
-      margin-top: 1.5rem;
-      padding: 1.2rem;
+      margin-top: 1.2rem;
+      padding: 1rem;
       background: #F9F7F2;
       border: 1px solid #DCD7CD;
       border-radius: 6px;
@@ -247,6 +259,11 @@
       padding: 1.2rem;
       border-radius: 8px;
       border: 1px solid #DCD7CD;
+      cursor: zoom-in;
+      transition: transform 0.2s;
+    }
+    figure:hover {
+      transform: translateY(-2px);
     }
     figure img {
       width: 100%;
@@ -254,11 +271,6 @@
       object-fit: contain;
       background: #F9F7F2;
       border-radius: 6px;
-      cursor: zoom-in;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    figure img:hover {
-      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
     }
     figcaption {
       font-size: 0.95rem;
@@ -266,99 +278,79 @@
       font-style: italic;
       margin-top: 10px;
     }
-    .lightbox-overlay {
+    /* Tam Ekran Fotoğraf Modal (Lightbox) */
+    .lightbox-modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(18, 17, 15, 0.93);
+      background: rgba(20, 19, 17, 0.92);
       z-index: 9999;
-      flex-direction: column;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
+      flex-direction: column;
       padding: 1.5rem;
-      user-select: none;
     }
-    .lightbox-overlay.acik {
+    .lightbox-modal.acik {
       display: flex;
     }
-    .lightbox-img {
+    .lightbox-modal img {
       max-width: 92vw;
       max-height: 78vh;
       object-fit: contain;
       border-radius: 6px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     }
     .lightbox-aciklama {
       color: #F9F7F2;
       font-style: italic;
       margin-top: 1rem;
-      font-size: 1rem;
       text-align: center;
-      max-width: 80vw;
-    }
-    .lightbox-sayac {
-      color: #B8B2A6;
-      font-size: 0.85rem;
-      margin-top: 0.3rem;
+      font-size: 1rem;
     }
     .lightbox-kapat {
-      position: fixed;
+      position: absolute;
       top: 1.2rem;
       right: 1.5rem;
-      background: rgba(255,255,255,0.15);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.3);
-      font-size: 1.5rem;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
+      background: none;
+      border: none;
+      color: #F9F7F2;
+      font-size: 2rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .lightbox-kapat:hover {
-      background: rgba(255,255,255,0.3);
     }
     .lightbox-ok {
-      position: fixed;
+      position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      background: rgba(255,255,255,0.15);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.3);
-      font-size: 1.6rem;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
+      background: rgba(249, 247, 242, 0.15);
+      border: 1px solid rgba(249, 247, 242, 0.3);
+      color: #F9F7F2;
+      font-size: 1.8rem;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
     .lightbox-ok:hover {
-      background: rgba(255,255,255,0.3);
+      background: rgba(249, 247, 242, 0.3);
     }
-    .lightbox-onceki { left: 1.2rem; }
-    .lightbox-sonraki { right: 1.2rem; }
+    .lightbox-sol { left: 1rem; }
+    .lightbox-sag { right: 1rem; }
+    /* Bildirim Çubuğu */
     .bildirim-toast {
       position: fixed;
       bottom: 1.5rem;
       left: 50%;
-      transform: translateX(-50%) translateY(100px);
+      transform: translateX(-50%);
       background: #2C4A3E;
       color: #fff;
-      padding: 0.75rem 1.5rem;
+      padding: 0.7rem 1.4rem;
       border-radius: 30px;
       font-size: 0.9rem;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
       opacity: 0;
-      transition: all 0.3s ease;
-      z-index: 10000;
       pointer-events: none;
+      transition: opacity 0.3s;
+      z-index: 10000;
     }
     .bildirim-toast.goster {
-      transform: translateX(-50%) translateY(0);
       opacity: 1;
     }
     input, textarea {
@@ -396,9 +388,7 @@
       nav a { display: inline-block; margin: 0.3rem 0.6rem; }
       .kutu { padding: 1.2rem; }
       .akordeon-btn { font-size: 1.15rem; }
-      .lightbox-ok { width: 40px; height: 40px; font-size: 1.2rem; }
-      .lightbox-onceki { left: 0.5rem; }
-      .lightbox-sonraki { right: 0.5rem; }
+      .baslik-ikonlu img { height: 44px; }
     }
   </style>
 </head>
@@ -414,17 +404,22 @@
     <a href="#fotograflar">Fotoğraflar</a>
     <a href="#iletisim">Soru &amp; Yorum</a>
   </nav>
-  <div class="muzik-cubugu">
-    <span>♪ Kazım Koyuncu &amp; Umay Umay — <em>Kalbim Acıdı</em></span>
-    <button id="muzikBtn" class="muzik-btn" onclick="muzikAcKapa()">▶ Dinle</button>
+  <div>
+    <div class="muzik-bar">
+      <span>♪ Kazım Koyuncu &amp; Umay Umay — <em>Kalbim Acıdı</em></span>
+      <button id="muzikBtn" class="muzik-btn" onclick="muzikAcKapa()">▶ Dinle</button>
+    </div>
+    <div id="ytMuzikKapsayici" style="width:1px;height:1px;overflow:hidden;position:absolute;left:-9999px;"></div>
   </div>
-  <div id="ytMuzikKapsayici" style="width:1px; height:1px; overflow:hidden; position:fixed; bottom:0; right:0; opacity:0.01; pointer-events:none;"></div>
 </header>
 
 <main>
   <!-- HAKKIMDA -->
   <section id="hakkimda" class="aktif">
-    <h2>Biraz Benden...</h2>
+    <h2 class="baslik-ikonlu">
+      <span>Biraz Benden...</span>
+      <img src="data:image/png;base64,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" alt="Leylak ve Uğur Böceği">
+    </h2>
     <img src="kapak.png.jpeg" alt="Artvin Borçka" class="kapak-foto">
     <p class="kapak-not"><em>Memleketim Artvin Borçka'nın yeşilinden...</em></p>
     <div id="bioAlani" class="kutu"></div>
@@ -456,7 +451,7 @@
   <!-- FOTOĞRAFLAR -->
   <section id="fotograflar">
     <h2>Kadrajımdan Kareler</h2>
-    <p style="font-size: 0.9rem; color: #5C5952; font-style: italic; margin-top: -1rem; margin-bottom: 1.5rem;">Tam ekran incelemek için fotoğrafların üzerine tıklayabilirsiniz.</p>
+    <p style="color: #5C5952; font-size: 0.9rem; margin-top: -1rem; margin-bottom: 1.5rem;"><em>Tam ekran incelemek için fotoğrafların üzerine tıklayabilirsiniz.</em></p>
     <div id="fotoAlani"></div>
   </section>
 
@@ -483,17 +478,16 @@
   </section>
 </main>
 
-<!-- TAM EKRAN FOTOĞRAF BÜYÜTME PENCERESİ (LIGHTBOX) -->
-<div id="lightboxModal" class="lightbox-overlay" onclick="lightboxDisTiklama(event)">
-  <button class="lightbox-kapat" onclick="lightboxKapat()" title="Kapat (ESC)">✕</button>
-  <button class="lightbox-ok lightbox-onceki" onclick="lightboxGezin(-1)" title="Önceki Fotoğraf">‹</button>
-  <img id="lightboxResim" class="lightbox-img" src="" alt="">
+<!-- TAM EKRAN FOTOĞRAF MODAL -->
+<div id="lightboxModal" class="lightbox-modal" onclick="lightboxKapatDis(event)">
+  <button class="lightbox-kapat" onclick="lightboxKapat()" title="Kapat">✕</button>
+  <button class="lightbox-ok lightbox-sol" onclick="lightboxDegistir(-1)" title="Önceki">‹</button>
+  <img id="lightboxImg" src="" alt="">
   <div id="lightboxAciklama" class="lightbox-aciklama"></div>
-  <div id="lightboxSayac" class="lightbox-sayac"></div>
-  <button class="lightbox-ok lightbox-sonraki" onclick="lightboxGezin(1)" title="Sonraki Fotoğraf">›</button>
+  <button class="lightbox-ok lightbox-sag" onclick="lightboxDegistir(1)" title="Sonraki">›</button>
 </div>
 
-<!-- PAYLAŞIM BİLDİRİMİ -->
+<!-- BİLDİRİM TOAST -->
 <div id="bildirimToast" class="bildirim-toast">Bağlantı kopyalandı!</div>
 
 <footer>
@@ -508,17 +502,49 @@
 
 <script>
   let muzikCaliyor = false;
+  let fotoListesi = [];
+  let aktifFotoIdx = 0;
+
   function muzikAcKapa() {
     const kapsayici = document.getElementById("ytMuzikKapsayici");
     const btn = document.getElementById("muzikBtn");
     if (!muzikCaliyor) {
-      kapsayici.innerHTML = '<iframe width="200" height="200" src="https://www.youtube.com/embed/MHXiy9ZcAkA?autoplay=1&loop=1&playlist=MHXiy9ZcAkA" allow="autoplay; encrypted-media"></iframe>';
+      kapsayici.innerHTML = '<iframe width="200" height="200" src="https://www.youtube.com/embed/vA9P8mC8f9M?autoplay=1&loop=1&playlist=vA9P8mC8f9M" allow="autoplay; encrypted-media"></iframe>';
       btn.textContent = "❚❚ Durdur";
       muzikCaliyor = true;
     } else {
       kapsayici.innerHTML = "";
       btn.textContent = "▶ Dinle";
       muzikCaliyor = false;
+    }
+  }
+
+  function bildirimGoster(mesaj) {
+    const toast = document.getElementById("bildirimToast");
+    toast.textContent = mesaj;
+    toast.classList.add("goster");
+    setTimeout(function() {
+      toast.classList.remove("goster");
+    }, 2500);
+  }
+
+  function eserPaylas(baslik, sekmeId, kutuId) {
+    const temelUrl = window.location.origin + window.location.pathname;
+    const paylasUrl = temelUrl + "?sekme=" + encodeURIComponent(sekmeId) + "&eser=" + encodeURIComponent(kutuId);
+    const paylasMetni = baslik + " — Hasan Basri Kılıç";
+
+    if (navigator.share) {
+      navigator.share({
+        title: paylasMetni,
+        text: paylasMetni,
+        url: paylasUrl
+      }).catch(function() {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(paylasUrl).then(function() {
+        bildirimGoster("Eser bağlantısı kopyalandı!");
+      });
+    } else {
+      prompt("Paylaşmak için bağlantıyı kopyalayın:", paylasUrl);
     }
   }
 
@@ -534,36 +560,6 @@
     }
   }
 
-  function bildirimGoster(mesaj) {
-    const toast = document.getElementById("bildirimToast");
-    if (!toast) return;
-    toast.textContent = mesaj;
-    toast.classList.add("goster");
-    setTimeout(function() { toast.classList.remove("goster"); }, 2800);
-  }
-
-  function eserPaylas(tur, baslik, kutuId) {
-    const temelUrl = window.location.origin + window.location.pathname;
-    const paylasimLinki = temelUrl + "?eser=" + encodeURIComponent(kutuId);
-    const paylasimMetni = "Hasan Basri Kılıç — " + baslik + " (" + tur + ")";
-
-    if (navigator.share) {
-      navigator.share({
-        title: paylasimMetni,
-        text: paylasimMetni + " - Okumak için:",
-        url: paylasimLinki
-      }).catch(function() {});
-    } else if (navigator.clipboard) {
-      navigator.clipboard.writeText(paylasimMetni + " - " + paylasimLinki).then(function() {
-        bildirimGoster("✓ Bağlantı kopyalandı! WhatsApp veya sosyal medyada yapıştırabilirsiniz.");
-      }).catch(function() {
-        bildirimGoster("Paylaşım bağlantısı: " + paylasimLinki);
-      });
-    } else {
-      bildirimGoster("Paylaşım bağlantısı: " + paylasimLinki);
-    }
-  }
-
   function kutuAcKapa(id, btn) {
     const icerik = document.getElementById(id);
     const okIsareti = btn.querySelector("span:last-child");
@@ -576,51 +572,41 @@
     }
   }
 
-  function yorumAcKapa(kutuId, eserBasligi, btn) {
-    const alan = document.getElementById(kutuId);
-    if (!alan) return;
-
+  function yorumAcKapa(alanId, konuAdi, btn) {
+    const alan = document.getElementById(alanId);
     if (alan.classList.contains("acik")) {
       alan.classList.remove("acik");
-      btn.classList.remove("acik-btn");
+      btn.classList.remove("aktif-yorum");
       return;
     }
-
-    document.querySelectorAll(".yorum-alani.acik").forEach(function(el) {
-      el.classList.remove("acik");
-      el.innerHTML = "";
-    });
-    document.querySelectorAll(".yorum-btn.acik-btn").forEach(function(b) {
-      b.classList.remove("acik-btn");
-    });
-
     alan.classList.add("acik");
-    btn.classList.add("acik-btn");
-    alan.innerHTML = "";
+    btn.classList.add("aktif-yorum");
 
-    const script = document.createElement("script");
-    script.src = "https://giscus.app/client.js";
-    script.setAttribute("data-repo", "hasanbasri0854/hasanbasrikilic-site");
-    script.setAttribute("data-repo-id", "R_kgDOWVDX_g");
-    script.setAttribute("data-category", "Announcements");
-    script.setAttribute("data-category-id", "DIC_kwDOWVDX_s4DNtQe");
-    script.setAttribute("data-mapping", "specific");
-    script.setAttribute("data-term", eserBasligi);
-    script.setAttribute("data-strict", "0");
-    script.setAttribute("data-reactions-enabled", "1");
-    script.setAttribute("data-emit-metadata", "0");
-    script.setAttribute("data-input-position", "top");
-    script.setAttribute("data-theme", "light");
-    script.setAttribute("data-lang", "tr");
-    script.setAttribute("crossorigin", "anonymous");
-    script.async = true;
-
-    alan.appendChild(script);
+    if (!alan.dataset.yuklendi) {
+      alan.dataset.yuklendi = "1";
+      const s = document.createElement("script");
+      s.src = "https://giscus.app/client.js";
+      s.setAttribute("data-repo", "hasanbasri0854/hasanbasrikilic-site");
+      s.setAttribute("data-repo-id", "R_kgDOWVDX_g");
+      s.setAttribute("data-category", "Announcements");
+      s.setAttribute("data-category-id", "DIC_kwDOWVDX_s4DNtQe");
+      s.setAttribute("data-mapping", "specific");
+      s.setAttribute("data-term", konuAdi);
+      s.setAttribute("data-strict", "0");
+      s.setAttribute("data-reactions-enabled", "1");
+      s.setAttribute("data-emit-metadata", "0");
+      s.setAttribute("data-input-position", "top");
+      s.setAttribute("data-theme", "light");
+      s.setAttribute("data-lang", "tr");
+      s.setAttribute("crossorigin", "anonymous");
+      s.async = true;
+      alan.appendChild(s);
+    }
   }
 
   function yazilariKutula() {
     const yaziAlani = document.getElementById("yaziAlani");
-    if (!yaziAlani || yaziAlani.dataset.kutulandi === "1") return;
+    if (!yaziAlani) return;
     const kutular = yaziAlani.querySelectorAll(".kutu");
     if (kutular.length === 0) return;
 
@@ -628,39 +614,36 @@
     kutular.forEach(function(kutu, idx) {
       const baslikEl = kutu.querySelector("h3");
       const baslik = baslikEl ? baslikEl.textContent.trim() : "Deneme Yazısı " + (idx + 1);
-      const guvenliBaslik = baslik.replace(/"/g, '&quot;');
-      const kutuId = "yazi-icerik-" + idx;
+      const guvenliBaslik = baslik.replace(/'/g, "&#39;").replace(/"/g, "&quot;");
       const klon = kutu.cloneNode(true);
       const klonBaslik = klon.querySelector("h3");
       if (klonBaslik) klonBaslik.remove();
+      const eskiBegeni = klon.querySelector(".begeni");
+      if (eskiBegeni) eskiBegeni.remove();
 
-      const begeniDiv = klon.querySelector(".begeni");
-      if (begeniDiv) {
-        const mevcutBtn = begeniDiv.querySelector("button.kalp");
-        const mevcutSmall = begeniDiv.querySelector("small");
-        begeniDiv.innerHTML =
-          '<div class="buton-grubu">' +
-            (mevcutBtn ? mevcutBtn.outerHTML : '<button class="kalp" onclick="begen(this)">♥ Yazıyı Beğen (<span>1</span>)</button>') +
-            '<button class="yorum-btn" data-eser="Yazı: ' + guvenliBaslik + '" onclick="yorumAcKapa(\'yazi-yorum-' + idx + '\', this.dataset.eser, this)">💬 Yorum Yap / Oku</button>' +
-            '<button class="paylas-btn" data-baslik="' + guvenliBaslik + '" onclick="eserPaylas(\'Yazı\', this.dataset.baslik, \'' + kutuId + '\')">↗ Paylaş</button>' +
-          '</div>' +
-          (mevcutSmall ? mevcutSmall.outerHTML : '<small>Deneme</small>');
-      }
+      const yorumId = "yazi-yorum-" + idx;
+      const icerikId = "yazi-icerik-" + idx;
 
-      yeniHtml +=
-        '<div class="akordeon-kutu">' +
-          '<button id="btn-' + kutuId + '" class="akordeon-btn" onclick="kutuAcKapa(\'' + kutuId + '\', this)">' +
-            '<span>' + baslik + '</span>' +
-            '<span style="font-size: 0.9rem; font-weight: normal;">Oku ▾</span>' +
-          '</button>' +
-          '<div id="' + kutuId + '" class="akordeon-icerik">' +
-            klon.innerHTML +
-            '<div id="yazi-yorum-' + idx + '" class="yorum-alani"></div>' +
+      yeniHtml += '<div class="akordeon-kutu">' +
+        '<button id="btn-' + icerikId + '" class="akordeon-btn" onclick="kutuAcKapa(\'' + icerikId + '\', this)">' +
+          '<span>' + baslik + '</span>' +
+          '<span style="font-size: 0.9rem; font-family: \'Lora\', serif; font-weight: normal;">Oku ▾</span>' +
+        '</button>' +
+        '<div id="' + icerikId + '" class="akordeon-icerik">' +
+          klon.innerHTML +
+          '<div class="begeni">' +
+            '<div class="aksiyon-grup">' +
+              '<button class="kalp" onclick="begen(this)">♥ Yazıyı Beğen (<span>1</span>)</button>' +
+              '<button class="yorum-btn" data-konu="Yazı: ' + guvenliBaslik + '" onclick="yorumAcKapa(\'' + yorumId + '\', this.dataset.konu, this)">💬 Yorumlar</button>' +
+              '<button class="paylas-btn" data-baslik="' + guvenliBaslik + '" onclick="eserPaylas(this.dataset.baslik, \'yazilarim\', \'' + icerikId + '\')">↗ Paylaş</button>' +
+            '</div>' +
+            '<small>Deneme &amp; Yazı</small>' +
           '</div>' +
-        '</div>';
+          '<div id="' + yorumId + '" class="yorum-alani"></div>' +
+        '</div>' +
+      '</div>';
     });
     yaziAlani.innerHTML = yeniHtml;
-    yaziAlani.dataset.kutulandi = "1";
   }
 
   async function siirleriYukle() {
@@ -698,104 +681,70 @@
 
     const siirAlani = document.getElementById("siirAlani");
     if (siirAlani && benzersiz.length > 0) {
-      siirAlani.innerHTML = benzersiz.map(function(s, idx) {
+      let html = "";
+      benzersiz.forEach(function(s, idx) {
         const baslik = (s.baslik || "İsimsiz Şiir").trim();
-        const guvenliBaslik = baslik.replace(/"/g, '&quot;');
-        const kutuId = "siir-icerik-" + idx;
-        return (
-          '<div class="akordeon-kutu">' +
-            '<button id="btn-' + kutuId + '" class="akordeon-btn" onclick="kutuAcKapa(\'' + kutuId + '\', this)">' +
-              '<span>' + baslik + '</span>' +
-              '<span style="font-size: 0.9rem; font-weight: normal;">Oku ▾</span>' +
-            '</button>' +
-            '<div id="' + kutuId + '" class="akordeon-icerik">' +
-              '<div class="siir">' + (s.metin || "") + '</div>' +
-              '<div class="imza">' + (s.tarih ? s.tarih + "<br>" : "") + 'Hasan Basri Kılıç</div>' +
-              '<div class="begeni">' +
-                '<div class="buton-grubu">' +
-                  '<button class="kalp" onclick="begen(this)">♥ Şiiri Beğen (<span>1</span>)</button>' +
-                  '<button class="yorum-btn" data-eser="Şiir: ' + guvenliBaslik + '" onclick="yorumAcKapa(\'siir-yorum-' + idx + '\', this.dataset.eser, this)">💬 Yorum Yap / Oku</button>' +
-                  '<button class="paylas-btn" data-baslik="' + guvenliBaslik + '" onclick="eserPaylas(\'Şiir\', this.dataset.baslik, \'' + kutuId + '\')">↗ Paylaş</button>' +
-                '</div>' +
-                '<small>Şiir</small>' +
+        const guvenliBaslik = baslik.replace(/'/g, "&#39;").replace(/"/g, "&quot;");
+        const yorumId = "siir-yorum-" + idx;
+        const icerikId = "siir-icerik-" + idx;
+        const tarihHtml = s.tarih ? s.tarih + "<br>" : "";
+
+        html += '<div class="akordeon-kutu">' +
+          '<button id="btn-' + icerikId + '" class="akordeon-btn" onclick="kutuAcKapa(\'' + icerikId + '\', this)">' +
+            '<span>' + baslik + '</span>' +
+            '<span style="font-size: 0.9rem; font-family: \'Lora\', serif; font-weight: normal;">Oku ▾</span>' +
+          '</button>' +
+          '<div id="' + icerikId + '" class="akordeon-icerik">' +
+            '<div class="siir">' + (s.metin || "") + '</div>' +
+            '<div class="imza">' + tarihHtml + 'Hasan Basri Kılıç</div>' +
+            '<div class="begeni">' +
+              '<div class="aksiyon-grup">' +
+                '<button class="kalp" onclick="begen(this)">♥ Şiiri Beğen (<span>1</span>)</button>' +
+                '<button class="yorum-btn" data-konu="Şiir: ' + guvenliBaslik + '" onclick="yorumAcKapa(\'' + yorumId + '\', this.dataset.konu, this)">💬 Yorumlar</button>' +
+                '<button class="paylas-btn" data-baslik="' + guvenliBaslik + '" onclick="eserPaylas(this.dataset.baslik, \'siirlerim\', \'' + icerikId + '\')">↗ Paylaş</button>' +
               '</div>' +
-              '<div id="siir-yorum-' + idx + '" class="yorum-alani"></div>' +
+              '<small>Şiir</small>' +
             '</div>' +
-          '</div>'
-        );
-      }).join("");
+            '<div id="' + yorumId + '" class="yorum-alani"></div>' +
+          '</div>' +
+        '</div>';
+      });
+      siirAlani.innerHTML = html;
     }
   }
 
-  let galeriListesi = [];
-  let aktifFotoIndeks = 0;
-
-  function lightboxAc(indeks) {
-    if (galeriListesi.length === 0) return;
-    aktifFotoIndeks = indeks;
-    lightboxGuncelle();
+  function lightboxAc(idx) {
+    if (!fotoListesi[idx]) return;
+    aktifFotoIdx = idx;
+    document.getElementById("lightboxImg").src = fotoListesi[idx].src;
+    document.getElementById("lightboxAciklama").textContent = fotoListesi[idx].aciklama || "";
     document.getElementById("lightboxModal").classList.add("acik");
-    document.body.style.overflow = "hidden";
   }
 
   function lightboxKapat() {
     document.getElementById("lightboxModal").classList.remove("acik");
-    document.body.style.overflow = "";
   }
 
-  function lightboxDisTiklama(e) {
+  function lightboxKapatDis(e) {
     if (e.target.id === "lightboxModal") {
       lightboxKapat();
     }
   }
 
-  function lightboxGezin(yon) {
-    if (galeriListesi.length === 0) return;
-    aktifFotoIndeks = (aktifFotoIndeks + yon + galeriListesi.length) % galeriListesi.length;
-    lightboxGuncelle();
-  }
-
-  function lightboxGuncelle() {
-    const foto = galeriListesi[aktifFotoIndeks];
-    document.getElementById("lightboxResim").src = foto.src;
-    document.getElementById("lightboxResim").alt = foto.aciklama;
-    document.getElementById("lightboxAciklama").textContent = foto.aciklama;
-    document.getElementById("lightboxSayac").textContent = (aktifFotoIndeks + 1) + " / " + galeriListesi.length;
+  function lightboxDegistir(yon) {
+    aktifFotoIdx = (aktifFotoIdx + yon + fotoListesi.length) % fotoListesi.length;
+    lightboxAc(aktifFotoIdx);
   }
 
   document.addEventListener("keydown", function(e) {
     const modal = document.getElementById("lightboxModal");
-    if (!modal || !modal.classList.contains("acik")) return;
+    if (!modal.classList.contains("acik")) return;
     if (e.key === "Escape") lightboxKapat();
-    if (e.key === "ArrowLeft") lightboxGezin(-1);
-    if (e.key === "ArrowRight") lightboxGezin(1);
+    if (e.key === "ArrowLeft") lightboxDegistir(-1);
+    if (e.key === "ArrowRight") lightboxDegistir(1);
   });
 
-  function paylasilanEseriAc(sekmeAcFn) {
-    const params = new URLSearchParams(window.location.search);
-    const hedefEser = params.get("eser");
-    if (!hedefEser) return;
-
-    if (hedefEser.startsWith("yazi-icerik-")) {
-      sekmeAcFn("#yazilarim");
-      yazilariKutula();
-    } else if (hedefEser.startsWith("siir-icerik-")) {
-      sekmeAcFn("#siirlerim");
-    }
-
-    setTimeout(function() {
-      const kutu = document.getElementById(hedefEser);
-      const btn = document.getElementById("btn-" + hedefEser);
-      if (kutu && btn) {
-        if (!kutu.classList.contains("acik")) {
-          kutuAcKapa(hedefEser, btn);
-        }
-        btn.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-    }, 350);
-  }
-
-  async function baslat() {
+  document.addEventListener("DOMContentLoaded", async function() {
     const bolumler = document.querySelectorAll("main section");
     const linkler = document.querySelectorAll("nav a");
 
@@ -806,6 +755,7 @@
       const aktifLink = document.querySelector('nav a[href="' + id + '"]');
       if (hedef) hedef.classList.add("aktif");
       if (aktifLink) aktifLink.classList.add("aktif-link");
+      if (id === "#yazilarim") yazilariKutula();
     }
 
     linkler.forEach(function(link) {
@@ -813,67 +763,48 @@
         e.preventDefault();
         const hedefId = this.getAttribute("href");
         sekmeAc(hedefId);
-        if (hedefId === "#yazilarim") yazilariKutula();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
 
+    yazilariKutula();
+    await siirleriYukle();
+
     const fotoAlani = document.getElementById("fotoAlani");
     if (fotoAlani && typeof yerler !== "undefined" && fotoAlani.innerHTML.trim() === "") {
       const jpgOlanlar = ["1", "2", "3", "4"];
-      galeriListesi = [];
+      let html = "";
       for (let i = 1; i <= 71; i++) {
         if (i === 37) continue;
         const uzanti = jpgOlanlar.includes(String(i)) ? "jpg" : "jpeg";
+        const src = "foto" + i + "." + uzanti;
         const aciklama = yerler[i] || "";
-        galeriListesi.push({
-          src: "foto" + i + "." + uzanti,
-          aciklama: aciklama
-        });
+        const idx = fotoListesi.length;
+        fotoListesi.push({ src: src, aciklama: aciklama });
+        html += '<figure onclick="lightboxAc(' + idx + ')"><img src="' + src + '" alt="' + aciklama + '" loading="lazy">' + (aciklama ? '<figcaption>' + aciklama + '</figcaption>' : '') + '</figure>';
       }
-
-      fotoAlani.innerHTML = galeriListesi.map(function(foto, idx) {
-        return (
-          '<figure>' +
-            '<img src="' + foto.src + '" alt="' + foto.aciklama.replace(/"/g, '&quot;') + '" loading="lazy" onclick="lightboxAc(' + idx + ')" title="Tam ekran görmek için tıklayın">' +
-            (foto.aciklama ? '<figcaption>' + foto.aciklama + '</figcaption>' : '') +
-          '</figure>'
-        );
-      }).join("");
+      fotoAlani.innerHTML = html;
     }
 
-    yazilariKutula();
-    setTimeout(yazilariKutula, 300);
-    await siirleriYukle();
-    paylasilanEseriAc(sekmeAc);
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", baslat);
-  } else {
-    baslat();
-  }
+    const params = new URLSearchParams(window.location.search);
+    const hedefSekme = params.get("sekme");
+    const hedefEser = params.get("eser");
+    if (hedefSekme) {
+      sekmeAc("#" + hedefSekme);
+      if (hedefEser) {
+        setTimeout(function() {
+          const eserBtn = document.getElementById("btn-" + hedefEser);
+          if (eserBtn) {
+            eserBtn.click();
+            eserBtn.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }, 250);
+      }
+    }
+  });
 </script>
 </body>
 </html>
-
-     
-   
-  
-   
-      
-  
-    
-  
-  
-
-   
-   
-
-
-  
-   
-
        
 
  
