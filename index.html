@@ -497,19 +497,18 @@
   var fotoListesi = [];
   var aktifFotoIdx = 0;
 
-  function muzikAcKapa() {
-    var kapsayici = document.getElementById("ytMuzikKapsayici");
+    function muzikAcKapa() {
+    var ses = document.getElementById("sarkiOynatici");
     var btn = document.getElementById("muzikBtn");
-    if (!muzikCaliyor) {
-      kapsayici.innerHTML = '<iframe width="200" height="200" src="https://www.youtube.com/embed/vA9P8mC8f9M?autoplay=1&loop=1&playlist=vA9P8mC8f9M" allow="autoplay; encrypted-media"></iframe>';
+    if (ses.paused) {
+      ses.play();
       btn.textContent = "❚❚ Durdur";
-      muzikCaliyor = true;
     } else {
-      kapsayici.innerHTML = "";
+      ses.pause();
       btn.textContent = "▶ Dinle";
-      muzikCaliyor = false;
     }
   }
+
 
   function bildirimGoster(mesaj) {
     var toast = document.getElementById("bildirimToast");
